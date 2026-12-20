@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://lbavlfadhf0s"]
+
+[ext_resource type="Script" uid="uid://b488dut7e3n83" path="res://player/first_person_controller.gd" id="1_oul6g"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1dw6"]
+albedo_color = Color(0, 0.63529414, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yw30f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oul6g"]
+albedo_color = Color(0, 0.63333344, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_rkbax"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1434739720]
+collision_layer = 256
+script = ExtResource("1_oul6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=552371390]
+shape = SubResource("CapsuleShape3D_rkbax")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=425138536]
+material_override = SubResource("StandardMaterial3D_g1dw6")
+transparency = 0.5
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_yw30f")
+
+[node name="Head" type="Node3D" parent="." unique_id=289882775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=48073801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
+fov = 100.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head" unique_id=234977800]
+material_override = SubResource("StandardMaterial3D_oul6g")
+transparency = 0.5
+cast_shadow = 0
+mesh = SubResource("SphereMesh_rkbax")
