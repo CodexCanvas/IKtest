@@ -107,6 +107,342 @@ albedo_color = Color(1, 0, 0, 1)
 radius = 0.125
 height = 0.25
 
+[sub_resource type="Animation" id="Animation_bvin4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Marker3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-9.536743e-07, 5.5781946, 0.57145023)]
+}
+
+[sub_resource type="Animation" id="Animation_gug00"]
+resource_name = "rotator"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Marker3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.96666664, 1.6333333, 2.3666666, 3.0666666, 3.7333333, 4.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-9.536743e-07, 5.5781946, 0.57145023), Vector3(-9.536743e-07, 1.5863836, 3.2886562), Vector3(2.9032316, 1.8401484, -0.092515945), Vector3(-1.4305115e-06, 2.6289482, -3.2123709), Vector3(-2.7510872, 2.9815798, -2.2342005), Vector3(-1.4305115e-06, 4.660819, -1.5835142), Vector3(1.8140485, 4.287144, -0.32256126)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c2je4"]
+_data = {
+&"RESET": SubResource("Animation_bvin4"),
+&"rotator": SubResource("Animation_gug00")
+}
+
+[sub_resource type="Animation" id="Animation_c2je4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rotator:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_srllb"]
+resource_name = "rotator"
+length = 7.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rotator:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.8666667, 3.8, 5.4, 6.8333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -1.5707964, 0), Vector3(0, 3.1415925, 0), Vector3(0, 1.5707961, 0), Vector3(0, -2.3841858e-07, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x3ybg"]
+_data = {
+&"RESET": SubResource("Animation_c2je4"),
+&"rotator": SubResource("Animation_srllb")
+}
+
+[sub_resource type="Animation" id="Animation_3241c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -1.5707964)]
+}
+
+[sub_resource type="Animation" id="Animation_vd7r3"]
+resource_name = "rotator"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.2666667, 4.5666666, 7.3999996, 9.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -1.5707964), Vector3(0, -1.5261333, -1.5707964), Vector3(4.9885915e-16, 3.057817, -1.5707964), Vector3(8.103924e-15, 1.4926232, -1.5707964), Vector3(1.00156886e-14, 0.07457803, -1.5707964)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r0k0r"]
+_data = {
+&"RESET": SubResource("Animation_3241c"),
+&"rotator": SubResource("Animation_vd7r3")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bvin4"]
+albedo_color = Color(0.3647059, 0.3647059, 0.37254903, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_gug00"]
+material = SubResource("StandardMaterial3D_bvin4")
+radius = 0.25
+height = 1.0
+
+[sub_resource type="Animation" id="Animation_k2qbn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Marker3D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 3.8055382, 0.8096843)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Marker3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 4.3083444, -0.8633461)]
+}
+
+[sub_resource type="Animation" id="Animation_e3o2e"]
+resource_name = "bender"
+length = 7.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Marker3D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9881854, 2.0241861, 2.996433, 4.064311, 5.0365577, 6.0725584, 6.933236),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 3.8055382, 0.8096843), Vector3(0, 1.9618454, 1.9205313), Vector3(0, 4.3682857, 0.3024912), Vector3(0, 1.1903539, 1.0849853), Vector3(0, 3.4849212, -2.2545185), Vector3(0, 0.3454604, -2.5548706), Vector3(0, 4.158855, -2.2481813), Vector3(0, 0.39517307, -2.6653986)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Marker3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.0200623, 2.0082476, 2.9804945, 4.064311, 5.084373, 6.0406814, 6.917298),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 4.3083444, -0.8633461), Vector3(-0.77880573, 3.9795642, -0.8633461), Vector3(0.75058794, 3.8565025, -0.8633461), Vector3(0.75058794, 2.4050589, -1.3764257), Vector3(0.7505884, 4.1818676, -1.4989643), Vector3(0.7505884, 3.0339968, -1.3403931), Vector3(0.7505884, 3.8483276, 0.4427061), Vector3(0.7505884, 2.1734743, -0.5618906)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_srllb"]
+_data = {
+&"RESET": SubResource("Animation_k2qbn"),
+&"bender": SubResource("Animation_e3o2e")
+}
+
+[sub_resource type="Animation" id="Animation_x3ybg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.33762264, -2.03077, 2.8803525)]
+}
+
+[sub_resource type="Animation" id="Animation_r0k0r"]
+resource_name = "traslator"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0519392, 3.02831),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.33762264, -2.03077, 2.8803525), Vector3(0.33762264, -2.4736376, 3.9279819), Vector3(0.33762264, -1.3664532, 1.3088675)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oh2j7"]
+_data = {
+&"RESET": SubResource("Animation_x3ybg"),
+&"traslator": SubResource("Animation_r0k0r")
+}
+
+[sub_resource type="Animation" id="Animation_gtw6b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.7221556, 3.098232)]
+}
+
+[sub_resource type="Animation" id="Animation_bohqq"]
+resource_name = "traslator"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0360008, 2.0241861),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.7221556, 3.098232), Vector3(1.8679266, 0.7221556, 3.098232), Vector3(-2.2026587, 0.7221556, 3.098232)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3sgmx"]
+_data = {
+&"RESET": SubResource("Animation_gtw6b"),
+&"traslator": SubResource("Animation_bohqq")
+}
+
+[sub_resource type="Animation" id="Animation_toisw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 4.3083444, -0.8633461)]
+}
+
+[sub_resource type="Animation" id="Animation_5vlvx"]
+resource_name = "traslator"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 4.3083444, -0.8633461), Vector3(0, 2.8799338, -2.3275366), Vector3(0, 5.0118494, -2.3275366)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pxdem"]
+_data = {
+&"RESET": SubResource("Animation_toisw"),
+&"traslator": SubResource("Animation_5vlvx")
+}
+
+[sub_resource type="Animation" id="Animation_br6nj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 3.8055382, 0.8096843)]
+}
+
+[sub_resource type="Animation" id="Animation_03euf"]
+resource_name = "traslator"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4333334, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 3.8055382, 0.8096843), Vector3(0, 2.58636, 2.1868143), Vector3(0, 3.7055378, 0.05606079)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ephds"]
+_data = {
+&"RESET": SubResource("Animation_br6nj"),
+&"traslator": SubResource("Animation_03euf")
+}
+
 [node name="TestLevel" type="Node3D" unique_id=99480623]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=758918901]
@@ -237,8 +573,12 @@ transparency = 0.5
 cast_shadow = 0
 mesh = SubResource("SphereMesh_k2qbn")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IK_arm" unique_id=1971913887]
+libraries/ = SubResource("AnimationLibrary_c2je4")
+autoplay = &"rotator"
+
 [node name="IK_arm2" type="Node3D" parent="." unique_id=1211487294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -7)
 
 [node name="Armature" type="Node3D" parent="IK_arm2" unique_id=1861881291]
 
@@ -295,6 +635,134 @@ skeleton = NodePath("..")
 angular_delta_limit = 3.141592653589793
 deterministic = true
 setting_count = 2
+settings/0/target_node = NodePath("../../Rotator2/Marker3D2")
+settings/1/target_node = NodePath("../../Rotator/Marker3D")
+settings/0/root_bone_name = "Bone"
+settings/0/root_bone = 0
+settings/0/end_bone_name = "Bone.003"
+settings/0/end_bone = 3
+settings/0/extend_end_bone = false
+settings/0/joint_count = 4
+settings/1/root_bone_name = "Bone"
+settings/1/root_bone = 0
+settings/1/end_bone_name = "Bone.005"
+settings/1/end_bone = 5
+settings/1/extend_end_bone = false
+settings/1/joint_count = 6
+settings/0/joints/0/rotation_axis = 3
+settings/0/joints/0/limitation = null
+settings/0/joints/1/rotation_axis = 3
+settings/0/joints/1/limitation = null
+settings/0/joints/2/rotation_axis = 3
+settings/0/joints/2/limitation = null
+settings/0/joints/3/rotation_axis = 3
+settings/0/joints/3/limitation = null
+settings/1/joints/0/rotation_axis = 3
+settings/1/joints/0/limitation = null
+settings/1/joints/1/rotation_axis = 3
+settings/1/joints/1/limitation = null
+settings/1/joints/2/rotation_axis = 3
+settings/1/joints/2/limitation = null
+settings/1/joints/3/rotation_axis = 3
+settings/1/joints/3/limitation = null
+settings/1/joints/4/rotation_axis = 3
+settings/1/joints/4/limitation = null
+settings/1/joints/5/rotation_axis = 3
+settings/1/joints/5/limitation = null
+
+[node name="Rotator" type="Node3D" parent="IK_arm2/Armature" unique_id=1862719315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="Marker3D" type="Marker3D" parent="IK_arm2/Armature/Rotator" unique_id=1163155513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9717078, 0, 0)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm2/Armature/Rotator/Marker3D" unique_id=1807137025]
+material_override = SubResource("StandardMaterial3D_c2je4")
+transparency = 0.5
+cast_shadow = 0
+mesh = SubResource("SphereMesh_k2qbn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IK_arm2/Armature/Rotator" unique_id=1568419725]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_x3ybg")
+autoplay = &"rotator"
+
+[node name="Rotator2" type="Node3D" parent="IK_arm2/Armature" unique_id=2071755521]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="IK_arm2/Armature/Rotator2" unique_id=1517065664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm2/Armature/Rotator2/Marker3D2" unique_id=1298408855]
+material_override = SubResource("StandardMaterial3D_c2je4")
+transparency = 0.5
+cast_shadow = 0
+mesh = SubResource("SphereMesh_k2qbn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IK_arm2/Armature/Rotator2" unique_id=621337023]
+libraries/ = SubResource("AnimationLibrary_r0k0r")
+autoplay = &"rotator"
+
+[node name="IK_arm3" type="Node3D" parent="." unique_id=315746790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5, -7)
+
+[node name="Armature" type="Node3D" parent="IK_arm3" unique_id=245310696]
+
+[node name="Skeleton3D" type="Skeleton3D" parent="IK_arm3/Armature" unique_id=1016192831]
+bones/0/name = "Bone"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/name = "Bone.001"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/1/enabled = true
+bones/1/position = Vector3(0, 1, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/2/name = "Bone.002"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/2/enabled = true
+bones/2/position = Vector3(0, 1, 0)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/2/scale = Vector3(1, 1, 1)
+bones/3/name = "Bone.003"
+bones/3/parent = 2
+bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/3/enabled = true
+bones/3/position = Vector3(0, 1, 0)
+bones/3/rotation = Quaternion(0, 0, 0, 1)
+bones/3/scale = Vector3(1, 1, 1)
+bones/4/name = "Bone.004"
+bones/4/parent = 3
+bones/4/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/4/enabled = true
+bones/4/position = Vector3(0, 1, 0)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/4/scale = Vector3(1, 1, 1)
+bones/5/name = "Bone.005"
+bones/5/parent = 4
+bones/5/rest = Transform3D(1, 0, 2.3841855e-07, 0, 0.99999994, 0, -2.3841855e-07, 0, 1, 0, 1, 0)
+bones/5/enabled = true
+bones/5/position = Vector3(0, 1, 0)
+bones/5/rotation = Quaternion(0, 1.19209275e-07, 0, 1)
+bones/5/scale = Vector3(1, 0.99999994, 1)
+
+[node name="Cylinder" type="MeshInstance3D" parent="IK_arm3/Armature/Skeleton3D" unique_id=2037145191]
+mesh = SubResource("ArrayMesh_0err6")
+skin = SubResource("Skin_b61ej")
+skeleton = NodePath("..")
+
+[node name="FABRIK3D" type="FABRIK3D" parent="IK_arm3/Armature/Skeleton3D" unique_id=668709423]
+angular_delta_limit = 3.141592653589793
+deterministic = true
+setting_count = 2
 settings/0/target_node = NodePath("../../Marker3D2")
 settings/1/target_node = NodePath("../../Marker3D")
 settings/0/root_bone_name = "Bone"
@@ -330,25 +798,284 @@ settings/1/joints/4/limitation = null
 settings/1/joints/5/rotation_axis = 3
 settings/1/joints/5/limitation = null
 
-[node name="Marker3D" type="Marker3D" parent="IK_arm2/Armature" unique_id=1163155513]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8182673, -1.795721)
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="IK_arm3/Armature/Skeleton3D" unique_id=1512036255]
+transform = Transform3D(0.7349065, 0.26391214, -0.6247102, -0.41105247, 0.9060209, -0.10080713, 0.5393963, 0.33087254, 0.7743223, 0.29251435, 1.3880966, -2.2270293)
+bone_name = "Bone.003"
+bone_idx = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm3/Armature/Skeleton3D/BoneAttachment3D" unique_id=2036461000]
+transform = Transform3D(1, 0, 0, -4.4703484e-08, 1, 0, 2.9802322e-08, 0, 1, -0.025949478, 0.4894092, 0.021068096)
+mesh = SubResource("CapsuleMesh_gug00")
+
+[node name="Marker3D" type="Marker3D" parent="IK_arm3/Armature" unique_id=1484462555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3083444, -0.8633461)
 metadata/_edit_group_ = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm2/Armature/Marker3D" unique_id=1807137025]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm3/Armature/Marker3D" unique_id=861223606]
 material_override = SubResource("StandardMaterial3D_c2je4")
 transparency = 0.5
 cast_shadow = 0
 mesh = SubResource("SphereMesh_k2qbn")
 
-[node name="Marker3D2" type="Marker3D" parent="IK_arm2/Armature" unique_id=1517065664]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8230832, 1.2424645)
+[node name="Marker3D2" type="Marker3D" parent="IK_arm3/Armature" unique_id=998265050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8055382, 0.8096843)
 metadata/_edit_group_ = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm2/Armature/Marker3D2" unique_id=1298408855]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm3/Armature/Marker3D2" unique_id=2092138602]
 material_override = SubResource("StandardMaterial3D_c2je4")
 transparency = 0.5
 cast_shadow = 0
 mesh = SubResource("SphereMesh_k2qbn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IK_arm3" unique_id=722847568]
+libraries/ = SubResource("AnimationLibrary_srllb")
+autoplay = &"bender"
+
+[node name="IK_arm4" type="Node3D" parent="." unique_id=891164611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.5, -7)
+
+[node name="Armature" type="Node3D" parent="IK_arm4" unique_id=1912189318]
+
+[node name="Skeleton3D" type="Skeleton3D" parent="IK_arm4/Armature" unique_id=2088449496]
+bones/0/name = "Bone"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/name = "Bone.001"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/1/enabled = true
+bones/1/position = Vector3(0, 1, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/2/name = "Bone.002"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/2/enabled = true
+bones/2/position = Vector3(0, 1, 0)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/2/scale = Vector3(1, 1, 1)
+bones/3/name = "Bone.003"
+bones/3/parent = 2
+bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/3/enabled = true
+bones/3/position = Vector3(0, 1, 0)
+bones/3/rotation = Quaternion(0, 0, 0, 1)
+bones/3/scale = Vector3(1, 1, 1)
+bones/4/name = "Bone.004"
+bones/4/parent = 3
+bones/4/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/4/enabled = true
+bones/4/position = Vector3(0, 1, 0)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/4/scale = Vector3(1, 1, 1)
+bones/5/name = "Bone.005"
+bones/5/parent = 4
+bones/5/rest = Transform3D(1, 0, 2.3841855e-07, 0, 0.99999994, 0, -2.3841855e-07, 0, 1, 0, 1, 0)
+bones/5/enabled = true
+bones/5/position = Vector3(0, 1, 0)
+bones/5/rotation = Quaternion(0, 1.19209275e-07, 0, 1)
+bones/5/scale = Vector3(1, 0.99999994, 1)
+
+[node name="Cylinder" type="MeshInstance3D" parent="IK_arm4/Armature/Skeleton3D" unique_id=1954924746]
+mesh = SubResource("ArrayMesh_0err6")
+skin = SubResource("Skin_b61ej")
+skeleton = NodePath("..")
+
+[node name="FABRIK3D" type="FABRIK3D" parent="IK_arm4/Armature/Skeleton3D" unique_id=396850390]
+angular_delta_limit = 3.141592653589793
+deterministic = true
+setting_count = 2
+settings/0/target_node = NodePath("../../Marker3D2")
+settings/1/target_node = NodePath("../../Marker3D")
+settings/0/root_bone_name = "Bone"
+settings/0/root_bone = 0
+settings/0/end_bone_name = "Bone.003"
+settings/0/end_bone = 3
+settings/0/extend_end_bone = false
+settings/0/joint_count = 4
+settings/1/root_bone_name = "Bone"
+settings/1/root_bone = 0
+settings/1/end_bone_name = "Bone.005"
+settings/1/end_bone = 5
+settings/1/extend_end_bone = false
+settings/1/joint_count = 6
+settings/0/joints/0/rotation_axis = 3
+settings/0/joints/0/limitation = null
+settings/0/joints/1/rotation_axis = 3
+settings/0/joints/1/limitation = null
+settings/0/joints/2/rotation_axis = 3
+settings/0/joints/2/limitation = null
+settings/0/joints/3/rotation_axis = 3
+settings/0/joints/3/limitation = null
+settings/1/joints/0/rotation_axis = 3
+settings/1/joints/0/limitation = null
+settings/1/joints/1/rotation_axis = 3
+settings/1/joints/1/limitation = null
+settings/1/joints/2/rotation_axis = 3
+settings/1/joints/2/limitation = null
+settings/1/joints/3/rotation_axis = 3
+settings/1/joints/3/limitation = null
+settings/1/joints/4/rotation_axis = 3
+settings/1/joints/4/limitation = null
+settings/1/joints/5/rotation_axis = 3
+settings/1/joints/5/limitation = null
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="IK_arm4/Armature/Skeleton3D" unique_id=1043285175]
+transform = Transform3D(1, 0, 0, 0, 0.4906546, 0.8713542, 0, -0.8713542, 0.4906546, 0, 2.9782305, -0.17041433)
+bone_name = "Bone.003"
+bone_idx = 3
+
+[node name="IK_arm5" type="Node3D" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D" unique_id=1303685442]
+
+[node name="Armature" type="Node3D" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D/IK_arm5" unique_id=916241837]
+
+[node name="Skeleton3D" type="Skeleton3D" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D/IK_arm5/Armature" unique_id=1790705985]
+bones/0/name = "Bone"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/name = "Bone.001"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/1/enabled = true
+bones/1/position = Vector3(0, 1, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/2/name = "Bone.002"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/2/enabled = true
+bones/2/position = Vector3(0, 1, 0)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/2/scale = Vector3(1, 1, 1)
+bones/3/name = "Bone.003"
+bones/3/parent = 2
+bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/3/enabled = true
+bones/3/position = Vector3(0, 1, 0)
+bones/3/rotation = Quaternion(0, 0, 0, 1)
+bones/3/scale = Vector3(1, 1, 1)
+bones/4/name = "Bone.004"
+bones/4/parent = 3
+bones/4/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/4/enabled = true
+bones/4/position = Vector3(0, 1, 0)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/4/scale = Vector3(1, 1, 1)
+bones/5/name = "Bone.005"
+bones/5/parent = 4
+bones/5/rest = Transform3D(1, 0, 2.3841855e-07, 0, 0.99999994, 0, -2.3841855e-07, 0, 1, 0, 1, 0)
+bones/5/enabled = true
+bones/5/position = Vector3(0, 1, 0)
+bones/5/rotation = Quaternion(0, 1.19209275e-07, 0, 1)
+bones/5/scale = Vector3(1, 0.99999994, 1)
+
+[node name="Cylinder" type="MeshInstance3D" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D/IK_arm5/Armature/Skeleton3D" unique_id=662800600]
+mesh = SubResource("ArrayMesh_0err6")
+skin = SubResource("Skin_b61ej")
+skeleton = NodePath("..")
+
+[node name="FABRIK3D" type="FABRIK3D" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D/IK_arm5/Armature/Skeleton3D" unique_id=144399088]
+angular_delta_limit = 3.141592653589793
+deterministic = true
+setting_count = 2
+settings/0/target_node = NodePath("../../Marker3D2")
+settings/1/target_node = NodePath("../../Marker3D")
+settings/0/root_bone_name = "Bone"
+settings/0/root_bone = 0
+settings/0/end_bone_name = "Bone.003"
+settings/0/end_bone = 3
+settings/0/extend_end_bone = false
+settings/0/joint_count = 4
+settings/1/root_bone_name = "Bone"
+settings/1/root_bone = 0
+settings/1/end_bone_name = "Bone.005"
+settings/1/end_bone = 5
+settings/1/extend_end_bone = false
+settings/1/joint_count = 6
+settings/0/joints/0/rotation_axis = 3
+settings/0/joints/0/limitation = null
+settings/0/joints/1/rotation_axis = 3
+settings/0/joints/1/limitation = null
+settings/0/joints/2/rotation_axis = 3
+settings/0/joints/2/limitation = null
+settings/0/joints/3/rotation_axis = 3
+settings/0/joints/3/limitation = null
+settings/1/joints/0/rotation_axis = 3
+settings/1/joints/0/limitation = null
+settings/1/joints/1/rotation_axis = 3
+settings/1/joints/1/limitation = null
+settings/1/joints/2/rotation_axis = 3
+settings/1/joints/2/limitation = null
+settings/1/joints/3/rotation_axis = 3
+settings/1/joints/3/limitation = null
+settings/1/joints/4/rotation_axis = 3
+settings/1/joints/4/limitation = null
+settings/1/joints/5/rotation_axis = 3
+settings/1/joints/5/limitation = null
+
+[node name="Marker3D" type="Marker3D" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D/IK_arm5/Armature" unique_id=535653802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33762264, -2.03077, 2.8803525)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D/IK_arm5/Armature/Marker3D" unique_id=1095211229]
+material_override = SubResource("StandardMaterial3D_c2je4")
+transparency = 0.5
+cast_shadow = 0
+mesh = SubResource("SphereMesh_k2qbn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D/IK_arm5/Armature/Marker3D" unique_id=1304509128]
+libraries/ = SubResource("AnimationLibrary_oh2j7")
+autoplay = &"traslator"
+
+[node name="Marker3D2" type="Marker3D" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D/IK_arm5/Armature" unique_id=1985388257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7221556, 3.098232)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D/IK_arm5/Armature/Marker3D2" unique_id=314213927]
+material_override = SubResource("StandardMaterial3D_c2je4")
+transparency = 0.5
+cast_shadow = 0
+mesh = SubResource("SphereMesh_k2qbn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IK_arm4/Armature/Skeleton3D/BoneAttachment3D/IK_arm5/Armature/Marker3D2" unique_id=1989081437]
+libraries/ = SubResource("AnimationLibrary_3sgmx")
+autoplay = &"traslator"
+
+[node name="Marker3D" type="Marker3D" parent="IK_arm4/Armature" unique_id=616413757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3083444, -0.8633461)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm4/Armature/Marker3D" unique_id=1977692675]
+material_override = SubResource("StandardMaterial3D_c2je4")
+transparency = 0.5
+cast_shadow = 0
+mesh = SubResource("SphereMesh_k2qbn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IK_arm4/Armature/Marker3D" unique_id=163173150]
+libraries/ = SubResource("AnimationLibrary_pxdem")
+autoplay = &"traslator"
+
+[node name="Marker3D2" type="Marker3D" parent="IK_arm4/Armature" unique_id=100661497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8055382, 0.8096843)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IK_arm4/Armature/Marker3D2" unique_id=847864431]
+material_override = SubResource("StandardMaterial3D_c2je4")
+transparency = 0.5
+cast_shadow = 0
+mesh = SubResource("SphereMesh_k2qbn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IK_arm4/Armature/Marker3D2" unique_id=1070385008]
+libraries/ = SubResource("AnimationLibrary_ephds")
+autoplay = &"traslator"
 
 [node name="Player" parent="." unique_id=1434739720 instance=ExtResource("4_gug00")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
