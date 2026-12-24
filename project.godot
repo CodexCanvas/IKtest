@@ -52,6 +52,7 @@ right_click={
 
 3d_physics/layer_1="Static"
 3d_physics/layer_9="Player"
+3d_physics/layer_17="Enemy"
 
 [physics]
 
