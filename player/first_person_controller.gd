@@ -2,7 +2,7 @@ class_name Player
 extends CharacterBody3D
 
 @onready var head = $Head
-#@onready var animation_player: AnimationPlayer = $Head/Camera3D/view_model/AnimationPlayer
+@onready var animation_player: AnimationPlayer = $view_model/AnimationPlayer
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
@@ -11,8 +11,8 @@ var mouse_sens = 0.3
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	#if animation_player:
-		#animation_player.process_mode = Node.PROCESS_MODE_PAUSABLE
+	if animation_player:
+		animation_player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _input(event):
@@ -49,14 +49,14 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	#if Input.is_action_just_pressed("left_click"):
-		#animation_player.play("swing_01")
+	if Input.is_action_just_pressed("left_click"):
+		animation_player.play("swing_01")
 
-	#if Input.is_action_just_pressed("right_click"):
-		#animation_player.play("swing_02")
+	if Input.is_action_just_pressed("right_click"):
+		animation_player.play("swing_02")
 
-	#if !animation_player.is_playing():
-		#animation_player.play("idle")
+	if !animation_player.is_playing():
+		animation_player.play("idle")
 
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
