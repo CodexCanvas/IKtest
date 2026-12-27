@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://vhm5ibakfgp7"]
+
+[ext_resource type="Script" uid="uid://bcs3x2sqelw1" path="res://player/debug_overlay.gd" id="1_y27iv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y27iv"]
+
+[node name="DebugOverlay" type="CanvasLayer" unique_id=572344928]
+layer = 100
+script = ExtResource("1_y27iv")
+
+[node name="InfoPanel" type="PanelContainer" parent="." unique_id=834986957]
+unique_name_in_owner = true
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -285.0
+offset_top = -217.0
+offset_bottom = 217.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InfoLabel" type="RichTextLabel" parent="InfoPanel" unique_id=1448790108]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Player (1/3)  -  F4: next page
+FPS: 60  |  Paused: no
+
+Position: 0.00, 0.00, 0.00
+Velocity: 0.00, 0.00, 0.00
+Ground speed: 0.00 m/s
+Real speed: 0.00 m/s
+Distance from origin: 0.00 m
+Move input: 0.00, 0.00
+
+On floor: yes  |  Wall: no  |  Ceiling: no
+Floor angle: 0.0 deg
+Slide collisions: 1
+Gravity: 9.80 m/s2
+
+Yaw: 0.0  |  Pitch: 0.0
+Looking at: CSGCombiner3D (3.00 m)
+Animation: idle (0.00 s)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CameraView" type="SubViewportContainer" parent="." unique_id=704042076]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -180.0
+offset_right = 320.0
+grow_vertical = 0
+mouse_filter = 2
+stretch = true
+
+[node name="View" type="SubViewport" parent="CameraView" unique_id=1848339524]
+unique_name_in_owner = true
+handle_input_locally = false
+size = Vector2i(320, 180)
+render_target_update_mode = 4
+
+[node name="ConsolePanel" type="PanelContainer" parent="." unique_id=1635219840]
+unique_name_in_owner = true
+offset_right = 867.0
+offset_bottom = 468.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_y27iv")
+
+[node name="ConsoleText" type="RichTextLabel" parent="ConsolePanel" unique_id=817921190]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7058824)
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/normal_font_size = 10

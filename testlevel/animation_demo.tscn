@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dkbwbhlu7cq1m" path="res://assets/kloofendal_48d_partly_cloudy_puresky_4k.hdr" id="1_hh46w"]
 [ext_resource type="Texture2D" uid="uid://c0rbj02fx21ld" path="res://textures/_grids/Light/texture_07.png" id="2_sspd6"]
 [ext_resource type="PackedScene" uid="uid://cujwsr4ehpsl3" path="res://assets/IK_character_animation.glb" id="3_1qtt4"]
-[ext_resource type="PackedScene" uid="uid://dbweq2sucgq54" path="res://player/ik_character_animation.tscn" id="4_4m2fq"]
+[ext_resource type="PackedScene" uid="uid://dbweq2sucgq54" path="res://testlevel/ik_character_animation.tscn" id="4_4m2fq"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_8vvj0"]
 panorama = ExtResource("1_hh46w")

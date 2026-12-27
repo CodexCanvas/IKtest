@@ -27,19 +27,6 @@ background_mode = 2
 sky = SubResource("Sky_bvin4")
 ambient_light_sky_contribution = 0.5
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_bvin4"]
-height = 1.5
-radius = 2.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gug00"]
-albedo_texture = ExtResource("1_wdwaf")
-uv1_triplanar = true
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_c2je4"]
-top_radius = 2.0
-bottom_radius = 2.0
-height = 1.5
-
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_k2qbn"]
 height = 1.0
 radius = 50.0
@@ -53,6 +40,19 @@ uv1_world_triplanar = true
 top_radius = 50.0
 bottom_radius = 50.0
 height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bvin4"]
+height = 1.5
+radius = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gug00"]
+albedo_texture = ExtResource("1_wdwaf")
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c2je4"]
+top_radius = 2.0
+bottom_radius = 2.0
+height = 1.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gug00"]
 size = Vector3(10, 10, 10)
@@ -610,7 +610,16 @@ transform = Transform3D(0.70710677, 0.5, -0.5, 0, 0.7071068, 0.7071068, 0.707106
 shadow_enabled = true
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1767783489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0)
 collision_mask = 65792
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=759824360]
+shape = SubResource("CylinderShape3D_k2qbn")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor/CollisionShape3D" unique_id=1304569777]
+material_override = SubResource("StandardMaterial3D_k2qbn")
+mesh = SubResource("CylinderMesh_e3o2e")
 
 [node name="Center" type="StaticBody3D" parent="Floor" unique_id=124189795]
 collision_mask = 65792
@@ -621,14 +630,6 @@ shape = SubResource("CylinderShape3D_bvin4")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor/Center/CollisionShape3D" unique_id=222343613]
 material_override = SubResource("StandardMaterial3D_gug00")
 mesh = SubResource("CylinderMesh_c2je4")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=759824360]
-shape = SubResource("CylinderShape3D_k2qbn")
-debug_fill = false
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor/CollisionShape3D" unique_id=1304569777]
-material_override = SubResource("StandardMaterial3D_k2qbn")
-mesh = SubResource("CylinderMesh_e3o2e")
 
 [node name="Rock" type="StaticBody3D" parent="Floor" unique_id=1305399360]
 transform = Transform3D(0.22904117, 0.52952355, -0.8167894, -0.9449701, 0.3223244, -0.05602262, 0.23360583, 0.784673, 0.5742095, 0, -4.4, 15)
@@ -680,19 +681,20 @@ debug_fill = false
 material_override = SubResource("StandardMaterial3D_x3ybg")
 mesh = SubResource("SphereMesh_3241c")
 
-[node name="Margin" type="StaticBody3D" parent="." unique_id=2030291964]
+[node name="Margin" type="StaticBody3D" parent="Floor" unique_id=2030291964]
 collision_mask = 65792
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Margin" unique_id=1678698610]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Margin" unique_id=1678698610]
 shape = SubResource("ConcavePolygonShape3D_bvin4")
 
 [node name="Player" parent="." unique_id=1434739720 instance=ExtResource("4_gug00")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39999998, 0)
 
 [node name="IK_tests" type="Node3D" parent="." unique_id=1014808393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, -0.4, -8)
 
 [node name="IK_arm" type="Node3D" parent="IK_tests" unique_id=159381308]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.49999997, 2)
 
 [node name="Armature" type="Node3D" parent="IK_tests/IK_arm" unique_id=717860416]
 
@@ -782,7 +784,7 @@ libraries/ = SubResource("AnimationLibrary_c2je4")
 autoplay = &"rotator"
 
 [node name="IK_arm2" type="Node3D" parent="IK_tests" unique_id=1211487294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.49999997, 2)
 
 [node name="Armature" type="Node3D" parent="IK_tests/IK_arm2" unique_id=1861881291]
 
@@ -910,7 +912,7 @@ libraries/ = SubResource("AnimationLibrary_r0k0r")
 autoplay = &"rotator"
 
 [node name="IK_arm3" type="Node3D" parent="IK_tests" unique_id=315746790]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.5, 2)
 
 [node name="Armature" type="Node3D" parent="IK_tests/IK_arm3" unique_id=245310696]
 
@@ -1036,7 +1038,7 @@ libraries/ = SubResource("AnimationLibrary_srllb")
 autoplay = &"bender"
 
 [node name="IK_arm4" type="Node3D" parent="IK_tests" unique_id=891164611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.5, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.5, 2)
 
 [node name="Armature" type="Node3D" parent="IK_tests/IK_arm4" unique_id=1912189318]
 
@@ -1282,7 +1284,7 @@ libraries/ = SubResource("AnimationLibrary_ephds")
 autoplay = &"traslator"
 
 [node name="IK_arm5" type="Node3D" parent="IK_tests" unique_id=1400747555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.5, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -0.5, 2)
 
 [node name="Armature" type="Node3D" parent="IK_tests/IK_arm5" unique_id=304111343]
 
@@ -1516,7 +1518,7 @@ cast_shadow = 0
 mesh = SubResource("SphereMesh_k2qbn")
 
 [node name="beast" type="CharacterBody3D" parent="." unique_id=868643687]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 2.4, 4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.1, 4.6)
 collision_layer = 65536
 collision_mask = 257
 script = ExtResource("4_c2je4")
@@ -2100,9 +2102,10 @@ mesh = SubResource("SphereMesh_x3ybg")
 [node name="StaticBody3D" type="StaticBody3D" parent="beast" unique_id=1833694734]
 
 [node name="Room" type="Node3D" parent="." unique_id=2047546211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -1.3, -2)
 
 [node name="Walls" type="CSGBox3D" parent="Room" unique_id=132839675]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 5.5, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5.5, -2)
 use_collision = true
 collision_mask = 65792
 size = Vector3(10, 10, 10)
@@ -2127,7 +2130,7 @@ size = Vector3(1.3000001, 1.3000001, 1.4)
 material = SubResource("StandardMaterial3D_toisw")
 
 [node name="Door" type="CSGBox3D" parent="Room" unique_id=2048150899]
-transform = Transform3D(-8.742278e-08, 0, -1, 0, 2, 0, 2, 0, -4.371139e-08, 6.1, 2.4935143, 4.0211973)
+transform = Transform3D(-8.742278e-08, 0, -1, 0, 2, 0, 2, 0, -4.371139e-08, -2.9, 2.4935143, -1.9788027)
 material_overlay = SubResource("StandardMaterial3D_3241c")
 use_collision = true
 collision_mask = 65792
@@ -2144,7 +2147,7 @@ material = SubResource("StandardMaterial3D_vd7r3")
 [node name="Node3D" type="Node3D" parent="Room/Door" unique_id=1643988518]
 
 [node name="Stairs" type="CSGBox3D" parent="Room" unique_id=349469585]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.562768, 1.9848051, 10.505045)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.437232, 1.9848051, 4.505045)
 use_collision = true
 collision_mask = 65792
 size = Vector3(3, 3, 3)
@@ -2160,7 +2163,7 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Stairs2" type="CSGBox3D" parent="Room" unique_id=1139593183]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.562768, 4.984805, 10.505045)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.562768, 4.984805, 4.505045)
 use_collision = true
 collision_mask = 65792
 size = Vector3(3, 3, 3)
@@ -2176,7 +2179,7 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Room" unique_id=1333737115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.0912595, -0.6365837)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
