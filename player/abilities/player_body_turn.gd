@@ -1,0 +1,45 @@
+class_name PlayerBodyTurn
+extends PlayerAbility
+## Turns the visible body ($Body) independently of the head.
+## Moving: faces the walking direction (or the view, when backing up).
+## Standing: waits until the head turns too far, then catches up.
+
+@export var turn_threshold: float = 90.0   # degrees the head may turn while standing
+@export var turn_speed: float = 10.0       # how quickly the body swings round
+
+## True when backing up. Animations should then play in reverse.
+var walking_backwards: bool = false
+
+var _catching_up: bool = false   # standing turn in progress
+
+
+func post_move(delta: float) -> void:
+	var keys := player.input_vector()
+	walking_backwards = keys.y > 0.1   # straight or diagonally backwards
+
+	# All angles are relative to the Player root.
+	var body := player.body
+	var head := player.head_yaw.rotation.y
+	var target := body.rotation.y
+
+	if player.roll.is_rolling() or not player.is_upright():
+		# In the air the whole player rotates, so the body keeps its offset.
+		if not player.is_on_floor() and not player.roll.is_rolling():
+			return
+		target = 0.0   # rolling or levelling: line up with the root
+	elif not player.is_on_floor():
+		return
+	elif keys != Vector2.ZERO:
+		_catching_up = false
+		target = head
+		if not walking_backwards:
+			target += atan2(-keys.x, -keys.y)   # add the walking angle
+	else:
+		var gap := absf(angle_difference(body.rotation.y, head))
+		if gap > deg_to_rad(turn_threshold):
+			_catching_up = true
+		if _catching_up:
+			target = head
+			_catching_up = gap > deg_to_rad(1.0)   # stop once lined up
+
+	body.rotation.y = lerp_angle(body.rotation.y, target, 1.0 - exp(-turn_speed * delta))

@@ -1,0 +1,140 @@
+class_name PlayerLook
+extends PlayerAbility
+## Mouse look, mid-air flipping, and rolling back upright.
+
+@export var mouse_sens: float = 0.3         # degrees turned per pixel of mouse movement
+@export var max_look_angle: float = 89.0    # up/down limit while on the ground
+@export var level_out_time: float = 0.6     # seconds to right yourself after landing upside down
+@export var air_level_time: float = 0.25    # the same, when asked for in mid-air
+
+var _levelling: bool = false           # currently rolling upright
+var _air_levelling: bool = false       # crouch asked for a mid-air reorient
+var _level_from: Quaternion            # view rotation when levelling started
+var _level_pitch_from: float = 0.0     # head tilt when levelling started
+var _level_yaw: float = 0.0            # heading we will end up facing
+var _level_pitch: float = 0.0          # head tilt we will end up with
+var _level_progress: float = 0.0       # 0 = started, 1 = upright
+var _level_duration: float = 0.0       # seconds this particular levelling takes
+
+
+func _input(event: InputEvent) -> void:
+	if not (event is InputEventMouseMotion) or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+	# screen_relative is raw mouse movement, unaffected by window stretching.
+	var yaw := deg_to_rad(-event.screen_relative.x * mouse_sens)
+	var pitch := deg_to_rad(-event.screen_relative.y * mouse_sens)
+	var head := player.head_pitch   # up/down always goes here
+
+	if player.roll.is_rolling():
+		# Look around freely; the roll keeps its direction.
+		player.roll.yaw += yaw
+		head.rotation.x = _clamp_pitch(head.rotation.x + pitch)
+	elif _levelling:
+		# Still righting ourselves: steer where it will finish.
+		_level_yaw += yaw
+		_level_pitch = _clamp_pitch(_level_pitch + pitch)
+	elif player.is_on_floor():
+		# Only the head turns; PlayerBodyTurn decides when the body follows.
+		player.head_yaw.rotation.y = wrapf(player.head_yaw.rotation.y + yaw, -PI, PI)
+		head.rotation.x = _clamp_pitch(head.rotation.x + pitch)
+	else:
+		# Airborne: turn the whole body with no limit, so you can loop over.
+		player.rotate_around_middle(player.global_basis.y.normalized(), yaw)
+		# Pitch around the HEAD's right axis, which may differ from the body's.
+		player.rotate_around_middle(player.head_yaw.global_basis.x.normalized(), pitch)
+		player.flip_jump.add_pitch(pitch)
+
+
+## Flat basis: forward is where you look, right is the right of the screen.
+func heading() -> Basis:
+	# While rolling or levelling, use the final heading so movement is steady.
+	if player.roll.is_rolling():
+		return Basis(Vector3.UP, player.roll.yaw)
+	if _levelling:
+		return Basis(Vector3.UP, _level_yaw)
+
+	var view := player.head_pitch.global_basis.orthonormalized()
+	var look := -view.z
+	var forward := Vector3(look.x, 0.0, look.z)
+	# Looking almost straight up or down: use the top of the screen instead.
+	if forward.length() < 0.05:
+		forward = view.y if look.y < 0.0 else -view.y
+		forward.y = 0.0
+	forward = forward.normalized()
+
+	# Upside down, the screen's right is mirrored, so match what you see.
+	var right := forward.cross(Vector3.UP)
+	if right.dot(view.x) < 0.0:
+		right = -right
+	return Basis(right, Vector3.UP, -forward)
+
+
+## Current up/down viewing angle, limited to the ground range.
+func view_pitch() -> float:
+	var look := -player.head_pitch.global_basis.z.normalized()
+	return _clamp_pitch(asin(clampf(look.y, -1.0, 1.0)))
+
+
+## Start righting the body while still airborne.
+func request_air_level() -> void:
+	_air_levelling = true
+
+
+## Cancel any levelling (the landing roll takes over rotation).
+func stop_levelling() -> void:
+	_levelling = false
+	_air_levelling = false
+
+
+# Roll upright while still looking the same way. Runs after a tilted landing,
+# or after crouch is pressed in mid-air.
+func post_move(delta: float) -> void:
+	if player.roll.is_rolling():
+		return   # the roll is in charge of rotation
+	if not player.is_on_floor() and not _air_levelling:
+		_levelling = false   # airborne again: free control
+		return
+
+	if not _levelling and not _begin_levelling():
+		return
+
+	_level_progress = minf(_level_progress + delta / _level_duration, 1.0)
+	var t := smoothstep(0.0, 1.0, _level_progress)   # ease in and out
+
+	# Blend the view from where it was to where it should end up...
+	var target := Basis(Vector3.UP, _level_yaw) * Basis(Vector3.RIGHT, _level_pitch)
+	var view := Basis(_level_from.slerp(target.get_rotation_quaternion(), t))
+	# ...then work out what head and body must be to produce that view.
+	var head_pitch := lerp_angle(_level_pitch_from, _level_pitch, t)
+	player.head_pitch.rotation.x = head_pitch
+	player.set_body_around_middle(view * Basis(Vector3.RIGHT, head_pitch).inverse())
+
+	if _level_progress >= 1.0:
+		stop_levelling()
+
+
+# Records the start and end poses. Returns false if already upright.
+func _begin_levelling() -> bool:
+	var tilt := player.global_basis.y.angle_to(Vector3.UP)
+	if tilt < 0.001:
+		_air_levelling = false
+		return false
+
+	var current := heading()
+	_level_yaw = atan2(current.z.x, current.z.z)
+	_level_pitch = view_pitch()
+	_level_from = player.head_pitch.global_basis.get_rotation_quaternion()
+	_level_pitch_from = player.head_pitch.rotation.x
+	# The root takes over the head's yaw while levelling.
+	player.center_head_yaw()
+	_level_progress = 0.0
+	# Small tilts are fixed quickly; a full flip takes the full time.
+	var full_time := air_level_time if _air_levelling else level_out_time
+	_level_duration = full_time * clampf(tilt / PI, 0.25, 1.0)
+	_levelling = true
+	return true
+
+
+func _clamp_pitch(value: float) -> float:
+	var limit := deg_to_rad(max_look_angle)
+	return clampf(value, -limit, limit)

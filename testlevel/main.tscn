@@ -2183,7 +2183,7 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Stairs2" type="CSGBox3D" parent="Rooms/Room" unique_id=1139593183]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.562768, 4.984805, 4.505045)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.562768, 4.884805, 4.505045)
 use_collision = true
 collision_mask = 65792
 size = Vector3(3, 3, 3)
@@ -2199,7 +2199,7 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Stairs3" type="CSGBox3D" parent="Rooms/Room" unique_id=452595640]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.562767, 7.984805, 4.505045)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.562767, 7.7848043, 4.505045)
 use_collision = true
 collision_mask = 65792
 size = Vector3(3, 3, 3)
@@ -2227,7 +2227,7 @@ size = Vector3(1.2, 1.2, 1)
 material = SubResource("StandardMaterial3D_toisw")
 
 [node name="Room2" type="Node3D" parent="Rooms" unique_id=1460468785]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15, -1.3, 14)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 15, -1.3, 12)
 
 [node name="Walls" type="CSGBox3D" parent="Rooms/Room2" unique_id=1312592869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5.5, -2)
@@ -2288,7 +2288,7 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Stairs2" type="CSGBox3D" parent="Rooms/Room2" unique_id=2025732535]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.562768, 4.984805, 4.505045)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.562768, 5.084805, 4.505045)
 use_collision = true
 collision_mask = 65792
 size = Vector3(3, 3, 3)
@@ -2304,7 +2304,7 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Stairs3" type="CSGBox3D" parent="Rooms/Room2" unique_id=299621044]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.562767, 7.984805, 4.505045)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.562767, 8.184805, 4.505045)
 use_collision = true
 collision_mask = 65792
 size = Vector3(3, 3, 3)
@@ -2332,7 +2332,7 @@ size = Vector3(1.2, 1.2, 1)
 material = SubResource("StandardMaterial3D_toisw")
 
 [node name="Room3" type="Node3D" parent="Rooms" unique_id=428072170]
-transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 21, -1.3, 18)
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 21, -1.3, 16)
 
 [node name="Walls" type="CSGBox3D" parent="Rooms/Room3" unique_id=681644058]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5.5, -2)

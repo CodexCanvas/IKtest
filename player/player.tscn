@@ -3,6 +3,20 @@
 [ext_resource type="Script" uid="uid://b488dut7e3n83" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="ArrayMesh" uid="uid://dv374ttnkdr7d" path="res://player/arms_array_mesh.res" id="2_g1dw6"]
 [ext_resource type="PackedScene" uid="uid://vhm5ibakfgp7" path="res://player/debug_overlay.tscn" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://bcs5skmukkoet" path="res://player/abilities/player_look.gd" id="5_32hag"]
+[ext_resource type="Script" uid="uid://d2l5foqaugkvg" path="res://player/abilities/player_roll.gd" id="6_tqiix"]
+[ext_resource type="Script" uid="uid://blv1p8bd6yojy" path="res://player/abilities/player_crouch.gd" id="7_e7oew"]
+[ext_resource type="Script" uid="uid://cfui5u2i5584j" path="res://player/abilities/player_slide.gd" id="8_c35mf"]
+[ext_resource type="Script" uid="uid://0s3rq0w7baqo" path="res://player/abilities/player_wall_jump.gd" id="9_65viv"]
+[ext_resource type="Script" uid="uid://bowstq7bfbx8n" path="res://player/abilities/player_jump.gd" id="10_x7c3f"]
+[ext_resource type="Script" uid="uid://djj27slmu2ldo" path="res://player/abilities/player_movement.gd" id="11_bjvpn"]
+[ext_resource type="Script" uid="uid://dewmwptoiswwh" path="res://player/abilities/player_dash.gd" id="12_s7qer"]
+[ext_resource type="Script" uid="uid://b2dvi8vo4l5ap" path="res://player/abilities/player_flip_jump.gd" id="13_g4c7l"]
+[ext_resource type="Script" uid="uid://brmsmp41a040k" path="res://player/abilities/player_body_turn.gd" id="14_32hag"]
+[ext_resource type="Script" uid="uid://eahrh4pgelkv" path="res://player/abilities/player_test_attack.gd" id="14_knn7v"]
+[ext_resource type="Script" uid="uid://deb357pgda1rs" path="res://player/abilities/player_head_bob.gd" id="14_wodsf"]
+[ext_resource type="Script" uid="uid://bfykj2gs5hcj1" path="res://player/pause_controller.gd" id="15_7pqkx"]
+[ext_resource type="Script" uid="uid://dcx1tilmgm07n" path="res://player/abilities/player_step_climb.gd" id="15_tqiix"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
 
@@ -12,12 +26,15 @@ albedo_color = Color(0, 0.63529414, 1, 1)
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_yw30f"]
 material = SubResource("StandardMaterial3D_oul6g")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
-albedo_color = Color(0.85031307, 0.40472436, 0.8420987, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjkh3"]
+albedo_color = Color(0.3764706, 0.5921569, 0, 1)
 
-[sub_resource type="PrismMesh" id="PrismMesh_g1dw6"]
-material = SubResource("StandardMaterial3D_rkbax")
-size = Vector3(0.5, 0.2, 0.1)
+[sub_resource type="TorusMesh" id="TorusMesh_g6k8r"]
+material = SubResource("StandardMaterial3D_qjkh3")
+inner_radius = 0.3
+outer_radius = 0.35
+rings = 16
+ring_segments = 4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1dw6"]
 albedo_color = Color(0.59, 0, 0, 1)
@@ -29,15 +46,12 @@ outer_radius = 0.4
 rings = 16
 ring_segments = 4
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjkh3"]
-albedo_color = Color(0.3764706, 0.5921569, 0, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
+albedo_color = Color(0.85031307, 0.40472436, 0.8420987, 1)
 
-[sub_resource type="TorusMesh" id="TorusMesh_g6k8r"]
-material = SubResource("StandardMaterial3D_qjkh3")
-inner_radius = 0.3
-outer_radius = 0.35
-rings = 16
-ring_segments = 4
+[sub_resource type="PrismMesh" id="PrismMesh_g1dw6"]
+material = SubResource("StandardMaterial3D_rkbax")
+size = Vector3(0.5, 0.2, 0.1)
 
 [sub_resource type="Skin" id="Skin_rkbax"]
 resource_name = "Skin"
@@ -182,11 +196,6 @@ _data = {
 collision_layer = 256
 collision_mask = 65537
 script = ExtResource("1_rkbax")
-move_speed = 5.0
-run_speed = 10.0
-gravity_scale = 2.0
-flip_angle = 150.0
-flip_min_rise = -3.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=552371390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -201,37 +210,43 @@ mesh = SubResource("CapsuleMesh_yw30f")
 [node name="Head" type="Node3D" parent="." unique_id=289882775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head" unique_id=48073801]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39999998, -0.2)
-fov = 100.0
+[node name="YRotator" type="Node3D" parent="Head" unique_id=1263094839]
 
-[node name="CamMesh" type="MeshInstance3D" parent="Head/Camera3D" unique_id=1972574108]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.099999994)
-transparency = 0.3
-cast_shadow = 0
-mesh = SubResource("PrismMesh_g1dw6")
-
-[node name="XRotatorMesh" type="MeshInstance3D" parent="Head" unique_id=234977800]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
-transparency = 0.5
-cast_shadow = 0
-mesh = SubResource("TorusMesh_yw30f")
-
-[node name="YRotatorMesh" type="MeshInstance3D" parent="Head" unique_id=668633129]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/YRotator" unique_id=668633129]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
 transparency = 0.5
 cast_shadow = 0
 mesh = SubResource("TorusMesh_g6k8r")
 
-[node name="view_model" type="Node3D" parent="." unique_id=1927550212]
+[node name="XRotator" type="Node3D" parent="Head/YRotator" unique_id=1395696085]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/YRotator/XRotator" unique_id=234977800]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+transparency = 0.5
+cast_shadow = 0
+mesh = SubResource("TorusMesh_yw30f")
+
+[node name="Camera3D" type="Camera3D" parent="Head/YRotator/XRotator" unique_id=48073801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39999998, -0.2)
+fov = 100.0
+
+[node name="CamMesh" type="MeshInstance3D" parent="Head/YRotator/XRotator/Camera3D" unique_id=1972574108]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.099999994)
+transparency = 0.3
+cast_shadow = 0
+mesh = SubResource("PrismMesh_g1dw6")
+
+[node name="Body" type="Node3D" parent="." unique_id=420492904]
+
+[node name="view_model" type="Node3D" parent="Body" unique_id=1927550212]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 1.6, -0.1)
 
-[node name="right_arm" type="Node3D" parent="view_model" unique_id=1277048103]
+[node name="right_arm" type="Node3D" parent="Body/view_model" unique_id=1277048103]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.4818008, -0.35909355, 0)
 
-[node name="Armature" type="Node3D" parent="view_model/right_arm" unique_id=2136912624]
+[node name="Armature" type="Node3D" parent="Body/view_model/right_arm" unique_id=2136912624]
 
-[node name="Skeleton3D" type="Skeleton3D" parent="view_model/right_arm/Armature" unique_id=2069552452]
+[node name="Skeleton3D" type="Skeleton3D" parent="Body/view_model/right_arm/Armature" unique_id=2069552452]
 bones/0/name = "Bone"
 bones/0/parent = -1
 bones/0/rest = Transform3D(0, 1, -3.5527137e-15, -1, 0, 7.549791e-08, 7.549791e-08, -3.5527137e-15, 1, 0, 0, 0)
@@ -261,12 +276,12 @@ bones/3/position = Vector3(0, 0.38748765, 0)
 bones/3/rotation = Quaternion(0.0026261332, -2.9251172e-08, 0.007444685, 0.9999688)
 bones/3/scale = Vector3(0.99999994, 1, 1)
 
-[node name="Cube" type="MeshInstance3D" parent="view_model/right_arm/Armature/Skeleton3D" unique_id=539340714]
+[node name="Cube" type="MeshInstance3D" parent="Body/view_model/right_arm/Armature/Skeleton3D" unique_id=539340714]
 mesh = ExtResource("2_g1dw6")
 skin = SubResource("Skin_rkbax")
 skeleton = NodePath("..")
 
-[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="view_model/right_arm/Armature/Skeleton3D" unique_id=1633000252]
+[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="Body/view_model/right_arm/Armature/Skeleton3D" unique_id=1633000252]
 setting_count = 1
 settings/0/target_node = NodePath("../../../../stick/right_target")
 settings/0/pole_node = NodePath("../../pole")
@@ -282,18 +297,18 @@ settings/0/extend_end_bone = true
 settings/0/end_bone/direction = 6
 settings/0/end_bone/length = 0.084
 
-[node name="pole" type="Marker3D" parent="view_model/right_arm/Armature" unique_id=193966312]
+[node name="pole" type="Marker3D" parent="Body/view_model/right_arm/Armature" unique_id=193966312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6066531, -1.1118644, 1.9292452)
 
-[node name="left_arm" type="Node3D" parent="view_model" unique_id=152832682]
+[node name="left_arm" type="Node3D" parent="Body/view_model" unique_id=152832682]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.527637, -0.35909355, 0)
 
-[node name="Armature" type="Node3D" parent="view_model/left_arm" unique_id=2023292688]
+[node name="Armature" type="Node3D" parent="Body/view_model/left_arm" unique_id=2023292688]
 
-[node name="pole" type="Marker3D" parent="view_model/left_arm/Armature" unique_id=815089125]
+[node name="pole" type="Marker3D" parent="Body/view_model/left_arm/Armature" unique_id=815089125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1045325, -1.57339, -1.7111878)
 
-[node name="Skeleton3D" type="Skeleton3D" parent="view_model/left_arm/Armature" unique_id=689794219]
+[node name="Skeleton3D" type="Skeleton3D" parent="Body/view_model/left_arm/Armature" unique_id=689794219]
 bones/0/name = "Bone"
 bones/0/parent = -1
 bones/0/rest = Transform3D(0, 1, -3.5527137e-15, -1, 0, 7.549791e-08, 7.549791e-08, -3.5527137e-15, 1, 0, 0, 0)
@@ -323,12 +338,12 @@ bones/3/position = Vector3(0, 0.38748765, 0)
 bones/3/rotation = Quaternion(0.0026261332, -2.9251172e-08, 0.007444685, 0.9999688)
 bones/3/scale = Vector3(0.99999994, 1, 1)
 
-[node name="Cube" type="MeshInstance3D" parent="view_model/left_arm/Armature/Skeleton3D" unique_id=179504103]
+[node name="Cube" type="MeshInstance3D" parent="Body/view_model/left_arm/Armature/Skeleton3D" unique_id=179504103]
 mesh = ExtResource("2_g1dw6")
 skin = SubResource("Skin_rkbax")
 skeleton = NodePath("..")
 
-[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="view_model/left_arm/Armature/Skeleton3D" unique_id=703140320]
+[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="Body/view_model/left_arm/Armature/Skeleton3D" unique_id=703140320]
 setting_count = 1
 settings/0/target_node = NodePath("../../../../stick/left_target")
 settings/0/pole_node = NodePath("../../pole")
@@ -344,26 +359,73 @@ settings/0/extend_end_bone = true
 settings/0/end_bone/direction = 6
 settings/0/end_bone/length = 0.105
 
-[node name="stick" type="Node3D" parent="view_model" unique_id=300414229]
+[node name="stick" type="Node3D" parent="Body/view_model" unique_id=300414229]
 transform = Transform3D(0.99312556, 0.11705202, 0, -0.11705202, 0.99312556, 0, 0, 0, 0.9999996, 0.33617833, -0.52601266, -1.1528939)
 
-[node name="stick" type="MeshInstance3D" parent="view_model/stick" unique_id=438077480]
+[node name="stick" type="MeshInstance3D" parent="Body/view_model/stick" unique_id=438077480]
 transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0.65086675, 0)
 mesh = SubResource("BoxMesh_oul6g")
 
-[node name="right_target" type="Marker3D" parent="view_model/stick" unique_id=223612138]
+[node name="right_target" type="Marker3D" parent="Body/view_model/stick" unique_id=223612138]
 transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0, 0, 0)
 
-[node name="left_target" type="Marker3D" parent="view_model/stick" unique_id=1493495723]
+[node name="left_target" type="Marker3D" parent="Body/view_model/stick" unique_id=1493495723]
 transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0, -0.17013931, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="view_model" unique_id=764743353]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Body/view_model" unique_id=764743353]
 libraries/ = SubResource("AnimationLibrary_yw30f")
 autoplay = &"idle"
 
-[node name="DebugCam" type="Camera3D" parent="." unique_id=941165671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 2)
+[node name="Node3D" type="Node3D" parent="Body/view_model" unique_id=97022363]
+
+[node name="Abilities" type="Node" parent="." unique_id=1508251955]
+
+[node name="Look" type="Node" parent="Abilities" unique_id=1621050360]
+script = ExtResource("5_32hag")
+
+[node name="Roll" type="Node" parent="Abilities" unique_id=1511298773]
+script = ExtResource("6_tqiix")
+
+[node name="Crouch" type="Node" parent="Abilities" unique_id=1526679684]
+script = ExtResource("7_e7oew")
+
+[node name="Slide" type="Node" parent="Abilities" unique_id=316118522]
+script = ExtResource("8_c35mf")
+
+[node name="WallJump" type="Node" parent="Abilities" unique_id=207797928]
+script = ExtResource("9_65viv")
+
+[node name="Jump" type="Node" parent="Abilities" unique_id=130677246]
+script = ExtResource("10_x7c3f")
+
+[node name="Movement" type="Node" parent="Abilities" unique_id=619126409]
+script = ExtResource("11_bjvpn")
+
+[node name="Dash" type="Node" parent="Abilities" unique_id=1020718063]
+script = ExtResource("12_s7qer")
+
+[node name="FlipJump" type="Node" parent="Abilities" unique_id=131293749]
+script = ExtResource("13_g4c7l")
+
+[node name="TestAttack" type="Node" parent="Abilities" unique_id=1982575567]
+script = ExtResource("14_knn7v")
+
+[node name="HeadBob" type="Node" parent="Abilities" unique_id=267328286]
+script = ExtResource("14_wodsf")
+
+[node name="BodyTurn" type="Node" parent="Abilities" unique_id=952764644]
+script = ExtResource("14_32hag")
+
+[node name="StepClimb" type="Node" parent="Abilities" unique_id=492998870]
+script = ExtResource("15_tqiix")
+step_height = 0.7
+
+[node name="PauseController" type="Node" parent="." unique_id=1843017478]
+script = ExtResource("15_7pqkx")
 
 [node name="DebugOverlay" parent="." unique_id=572344928 node_paths=PackedStringArray("debug_camera") instance=ExtResource("2_rkbax")]
 debug_camera = NodePath("../DebugCam")
 max_font_size = 18
+
+[node name="DebugCam" type="Camera3D" parent="." unique_id=941165671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 2)
