@@ -24,10 +24,17 @@ extends PlayerAbility
 var running: bool = false
 
 var _no_input_time: float = 0.0
+# Movement actions that are currently ignored for steering.
+# An action leaves this list when its key is released, or on landing.
+var _blocked_actions: Array[StringName] = []
 
-
-# The run ends after no direction has been held for a short moment.
+# Releases blocked keys, then ends the run if no direction has been held.
 func physics_update(delta: float) -> void:
+	# Must run before the early return below, which skips while keys are held.
+	_update_blocked_actions()
+
+	# The run logic reads the RAW input: a blocked key is still being held,
+	# so it shouldn't end the run.
 	if player.input_vector() != Vector2.ZERO:
 		_no_input_time = 0.0
 		return
@@ -37,6 +44,42 @@ func physics_update(delta: float) -> void:
 		running = false
 
 
+## Ignores every movement key held right now, for steering only.
+## Each one works again as soon as it is released and pressed again.
+## Any ability can call this (the flip jump does).
+func block_held_keys() -> void:
+	for action: StringName in [&"move_left", &"move_right",
+			&"move_forward", &"move_backward"]:
+		if Input.is_action_pressed(action) and not _blocked_actions.has(action):
+			_blocked_actions.append(action)
+
+
+# Forgets blocked keys that were released. Landing forgets all of them.
+func _update_blocked_actions() -> void:
+	if player.is_on_floor():
+		_blocked_actions.clear()
+		return
+	# filter() keeps only the actions that are still held down.
+	_blocked_actions = _blocked_actions.filter(
+			func(action: StringName) -> bool: return Input.is_action_pressed(action))
+
+
+# The movement keys as a 2D vector, leaving out the blocked ones.
+func _steering_vector() -> Vector2:
+	# Normal case: use the usual input, which handles analog deadzones.
+	if _blocked_actions.is_empty():
+		return player.input_vector()
+
+	# Otherwise build it key by key, counting a blocked key as not pressed.
+	var strength := func(action: StringName) -> float:
+		return 0.0 if _blocked_actions.has(action) else Input.get_action_strength(action)
+
+	return Vector2(
+			strength.call(&"move_right") - strength.call(&"move_left"),
+			strength.call(&"move_backward") - strength.call(&"move_forward")
+	).limit_length(1.0)   # diagonals must not be stronger than straight
+
+
 # Adds to the current sideways velocity instead of replacing it. Input can
 # never push past the current speed or the top speed: no bunny-hop gain.
 func drive(delta: float) -> bool:
@@ -44,7 +87,11 @@ func drive(delta: float) -> bool:
 	if player.dash.is_dashing():
 		return true
 
-	var wish := player.wall_jump.filter_input(player.input_direction())
+		# Drop blocked keys first, then turn what is left into a world direction.
+	var keys := _steering_vector()
+	var wanted := player.heading() * Vector3(keys.x, 0.0, keys.y)
+	# The wall jump may still strip input that pushes into the kicked wall.
+	var wish := player.wall_jump.filter_input(wanted)
 	var flat := Vector3(player.velocity.x, 0.0, player.velocity.z)
 	var factor := player.wall_jump.steering_factor(delta)
 	var top := top_speed(wish)
@@ -71,7 +118,8 @@ func top_speed(world_dir: Vector3) -> float:
 	var base := run_speed if running else move_speed
 	# Crouch-walking is slow. In the air you keep your usual speed.
 	if player.crouch.crouching and not player.slide.sliding and player.is_on_floor():
-		base = player.crouch.crouch_speed
+				# Half-raised under a roof: blend from crouch speed up to walking speed.
+		base = lerpf(player.crouch.crouch_speed, move_speed, player.crouch.raise_amount())
 	return base * direction_multiplier(world_dir)
 
 

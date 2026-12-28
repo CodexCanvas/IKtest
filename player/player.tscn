@@ -14,9 +14,16 @@
 [ext_resource type="Script" uid="uid://b2dvi8vo4l5ap" path="res://player/abilities/player_flip_jump.gd" id="13_g4c7l"]
 [ext_resource type="Script" uid="uid://brmsmp41a040k" path="res://player/abilities/player_body_turn.gd" id="14_32hag"]
 [ext_resource type="Script" uid="uid://eahrh4pgelkv" path="res://player/abilities/player_test_attack.gd" id="14_knn7v"]
-[ext_resource type="Script" uid="uid://deb357pgda1rs" path="res://player/abilities/player_head_bob.gd" id="14_wodsf"]
 [ext_resource type="Script" uid="uid://bfykj2gs5hcj1" path="res://player/pause_controller.gd" id="15_7pqkx"]
+[ext_resource type="Script" uid="uid://coym02vx4re3c" path="res://player/camera effects/camera_rig.gd" id="15_e7oew"]
 [ext_resource type="Script" uid="uid://dcx1tilmgm07n" path="res://player/abilities/player_step_climb.gd" id="15_tqiix"]
+[ext_resource type="Script" uid="uid://c0j1xmbd6jcoy" path="res://player/camera effects/head_bob_effect.gd" id="16_g4c7l"]
+[ext_resource type="Script" uid="uid://buu0fvsdxujny" path="res://player/camera effects/strafe_tilt_effect.gd" id="17_knn7v"]
+[ext_resource type="Script" uid="uid://bvebfhftuswwl" path="res://player/camera effects/landing_dip_effect.gd" id="18_7pqkx"]
+[ext_resource type="Script" uid="uid://cskmt8haanwa4" path="res://player/camera effects/dash_fov_effect.gd" id="19_uw77l"]
+[ext_resource type="Script" uid="uid://bey6symhbncaa" path="res://player/camera effects/slide_effect.gd" id="20_rptt4"]
+[ext_resource type="Script" uid="uid://dqftmnjwi1hah" path="res://player/camera effects/wall_jump_tilt_effect.gd" id="21_r7pn3"]
+[ext_resource type="Script" uid="uid://criqt42aniwit" path="res://player/camera effects/landing_shake_effect.gd" id="22_b8hi5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
 
@@ -25,6 +32,27 @@ albedo_color = Color(0, 0.63529414, 1, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_yw30f"]
 material = SubResource("StandardMaterial3D_oul6g")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g4c7l"]
+height = 0.1
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knn7v"]
+albedo_color = Color(0, 0.63529414, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7pqkx"]
+material = SubResource("StandardMaterial3D_knn7v")
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tqiix"]
+albedo_color = Color(0, 0.63529414, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_e7oew"]
+material = SubResource("StandardMaterial3D_tqiix")
+radius = 0.25
+height = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjkh3"]
 albedo_color = Color(0.3764706, 0.5921569, 0, 1)
@@ -36,6 +64,13 @@ outer_radius = 0.35
 rings = 16
 ring_segments = 4
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
+albedo_color = Color(0.85031307, 0.40472436, 0.8420987, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_g1dw6"]
+material = SubResource("StandardMaterial3D_rkbax")
+size = Vector3(0.5, 0.2, 0.1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1dw6"]
 albedo_color = Color(0.59, 0, 0, 1)
 
@@ -45,13 +80,6 @@ inner_radius = 0.35
 outer_radius = 0.4
 rings = 16
 ring_segments = 4
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
-albedo_color = Color(0.85031307, 0.40472436, 0.8420987, 1)
-
-[sub_resource type="PrismMesh" id="PrismMesh_g1dw6"]
-material = SubResource("StandardMaterial3D_rkbax")
-size = Vector3(0.5, 0.2, 0.1)
 
 [sub_resource type="Skin" id="Skin_rkbax"]
 resource_name = "Skin"
@@ -207,34 +235,49 @@ transparency = 0.9
 cast_shadow = 0
 mesh = SubResource("CapsuleMesh_yw30f")
 
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=2115444738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CylinderShape3D_g4c7l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D2" unique_id=1166635799]
+transparency = 0.9
+mesh = SubResource("CylinderMesh_7pqkx")
+
 [node name="Head" type="Node3D" parent="." unique_id=289882775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
-[node name="YRotator" type="Node3D" parent="Head" unique_id=1263094839]
+[node name="HeadOffset" type="Node3D" parent="Head" unique_id=1459015878]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/YRotator" unique_id=668633129]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/HeadOffset" unique_id=1387375453]
+transparency = 0.7
+cast_shadow = 0
+mesh = SubResource("SphereMesh_e7oew")
+
+[node name="YRotator" type="Node3D" parent="Head/HeadOffset" unique_id=1263094839]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/HeadOffset/YRotator" unique_id=668633129]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
 transparency = 0.5
 cast_shadow = 0
 mesh = SubResource("TorusMesh_g6k8r")
 
-[node name="XRotator" type="Node3D" parent="Head/YRotator" unique_id=1395696085]
+[node name="XRotator" type="Node3D" parent="Head/HeadOffset/YRotator" unique_id=1395696085]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/YRotator/XRotator" unique_id=234977800]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
-transparency = 0.5
-cast_shadow = 0
-mesh = SubResource("TorusMesh_yw30f")
-
-[node name="Camera3D" type="Camera3D" parent="Head/YRotator/XRotator" unique_id=48073801]
+[node name="Camera3D" type="Camera3D" parent="Head/HeadOffset/YRotator/XRotator" unique_id=48073801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39999998, -0.2)
 fov = 100.0
 
-[node name="CamMesh" type="MeshInstance3D" parent="Head/YRotator/XRotator/Camera3D" unique_id=1972574108]
+[node name="CamMesh" type="MeshInstance3D" parent="Head/HeadOffset/YRotator/XRotator/Camera3D" unique_id=1972574108]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.099999994)
 transparency = 0.3
 cast_shadow = 0
 mesh = SubResource("PrismMesh_g1dw6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/HeadOffset/YRotator/XRotator" unique_id=234977800]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+transparency = 0.5
+cast_shadow = 0
+mesh = SubResource("TorusMesh_yw30f")
 
 [node name="Body" type="Node3D" parent="." unique_id=420492904]
 
@@ -388,6 +431,7 @@ script = ExtResource("6_tqiix")
 
 [node name="Crouch" type="Node" parent="Abilities" unique_id=1526679684]
 script = ExtResource("7_e7oew")
+crouch_boost_min = 1.0
 
 [node name="Slide" type="Node" parent="Abilities" unique_id=316118522]
 script = ExtResource("8_c35mf")
@@ -410,15 +454,45 @@ script = ExtResource("13_g4c7l")
 [node name="TestAttack" type="Node" parent="Abilities" unique_id=1982575567]
 script = ExtResource("14_knn7v")
 
-[node name="HeadBob" type="Node" parent="Abilities" unique_id=267328286]
-script = ExtResource("14_wodsf")
-
 [node name="BodyTurn" type="Node" parent="Abilities" unique_id=952764644]
 script = ExtResource("14_32hag")
 
 [node name="StepClimb" type="Node" parent="Abilities" unique_id=492998870]
 script = ExtResource("15_tqiix")
 step_height = 0.7
+
+[node name="CameraRig" type="Node" parent="." unique_id=87453205]
+script = ExtResource("15_e7oew")
+intensity = 1.2
+
+[node name="HeadBob" type="Node" parent="CameraRig" unique_id=267328286]
+script = ExtResource("16_g4c7l")
+walk_height = 0.1
+run_height = 0.15
+
+[node name="StrafeTilt" type="Node" parent="CameraRig" unique_id=732687105]
+script = ExtResource("17_knn7v")
+max_angle = 6.0
+smoothing = 5.0
+
+[node name="LandingDip" type="Node" parent="CameraRig" unique_id=435837763]
+script = ExtResource("18_7pqkx")
+
+[node name="DashFov" type="Node" parent="CameraRig" unique_id=387349588]
+script = ExtResource("19_uw77l")
+
+[node name="SlideEffect" type="Node" parent="CameraRig" unique_id=245255286]
+script = ExtResource("20_rptt4")
+tilt_angle = 9.0
+extra_fov = 18.0
+
+[node name="WallJumpTilt" type="Node" parent="CameraRig" unique_id=136388035]
+script = ExtResource("21_r7pn3")
+angle = 8.0
+
+[node name="LandingShake" type="Node" parent="CameraRig" unique_id=1209990935]
+script = ExtResource("22_b8hi5")
+full_damage = 10.0
 
 [node name="PauseController" type="Node" parent="." unique_id=1843017478]
 script = ExtResource("15_7pqkx")

@@ -46,4 +46,5 @@ func physics_update(_delta: float) -> void:
 		return
 	player.velocity.y = flip_jump_velocity
 	player.jump.lock_height()   # releasing jump must not trim the flip boost
+	player.movement.block_held_keys()   # no accidental backwards steering
 	_used = true

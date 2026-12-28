@@ -6,11 +6,13 @@ extends CharacterBody3D
 
 ## Sent on a hard landing without a roll. Connect your health system to this.
 signal fall_damage_taken(amount: float)
+## Sent on every touchdown. Purely visual systems listen to this.
+signal landed(fall_speed: float)
 
 # The debug overlay reads "head" and "animation_player", so keep those names.
 @onready var head: Node3D = $Head                       # position only (crouch height)
-@onready var head_yaw: Node3D = $Head/YRotator          # look left/right, apart from the body
-@onready var head_pitch: Node3D = $Head/YRotator/XRotator   # look up/down; holds the camera
+@onready var head_yaw: Node3D = $Head/HeadOffset/YRotator              # look left/right, apart from the body
+@onready var head_pitch: Node3D = $Head/HeadOffset/YRotator/XRotator   # look up/down; holds the camera
 @onready var body: Node3D = $Body                       # visuals that turn on their own
 @onready var animation_player: AnimationPlayer = $Body/view_model/AnimationPlayer
 @onready var view_model: Node3D = $Body/view_model
@@ -93,7 +95,9 @@ func _physics_process(delta: float) -> void:
 	if was_airborne and is_on_floor():
 		for ability in _abilities:
 			ability.landed(fall_speed)
-
+		# Emitted after the abilities, so a landing roll has already started.
+		landed.emit(fall_speed)
+		
 	# 4. Anything that needs the final position.
 	for ability in _abilities:
 		ability.post_move(delta)

@@ -2,6 +2,9 @@ class_name PlayerWallJump
 extends PlayerAbility
 ## Wall detection, the kick, and the brief steering limits that follow it.
 
+## Sent on each kick. "normal" points away from the wall.
+signal wall_jumped(normal: Vector3)
+
 @export var wall_jump_up: float = 9.0        # upward speed
 @export var wall_jump_push: float = 8.0      # speed away from the wall
 @export var wall_reach: float = 0.2          # how close a wall must be, metres
@@ -38,6 +41,7 @@ func try_jump() -> bool:
 	_blocked_wall = normal
 	_lock_left = wall_jump_lock
 	player.dash.refill()   # a wall jump gives the air dash back
+	wall_jumped.emit(normal)   # tell the camera effects
 	return true
 
 
