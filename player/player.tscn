@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://eahrh4pgelkv" path="res://player/abilities/player_test_attack.gd" id="14_knn7v"]
 [ext_resource type="Script" uid="uid://bfykj2gs5hcj1" path="res://player/pause_controller.gd" id="15_7pqkx"]
 [ext_resource type="Script" uid="uid://coym02vx4re3c" path="res://player/camera effects/camera_rig.gd" id="15_e7oew"]
+[ext_resource type="Script" uid="uid://dd4f05amywbj2" path="res://player/abilities/ledge_grab.gd" id="15_knn7v"]
 [ext_resource type="Script" uid="uid://dcx1tilmgm07n" path="res://player/abilities/player_step_climb.gd" id="15_tqiix"]
 [ext_resource type="Script" uid="uid://c0j1xmbd6jcoy" path="res://player/camera effects/head_bob_effect.gd" id="16_g4c7l"]
 [ext_resource type="Script" uid="uid://buu0fvsdxujny" path="res://player/camera effects/strafe_tilt_effect.gd" id="17_knn7v"]
@@ -235,11 +236,11 @@ transparency = 0.9
 cast_shadow = 0
 mesh = SubResource("CapsuleMesh_yw30f")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=2115444738]
+[node name="LedgeGrabber" type="CollisionShape3D" parent="." unique_id=2115444738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CylinderShape3D_g4c7l")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D2" unique_id=1166635799]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LedgeGrabber" unique_id=1166635799]
 transparency = 0.9
 mesh = SubResource("CylinderMesh_7pqkx")
 
@@ -460,6 +461,9 @@ script = ExtResource("14_32hag")
 [node name="StepClimb" type="Node" parent="Abilities" unique_id=492998870]
 script = ExtResource("15_tqiix")
 step_height = 0.7
+
+[node name="LedgeGrab" type="Node" parent="Abilities" unique_id=728123941]
+script = ExtResource("15_knn7v")
 
 [node name="CameraRig" type="Node" parent="." unique_id=87453205]
 script = ExtResource("15_e7oew")
