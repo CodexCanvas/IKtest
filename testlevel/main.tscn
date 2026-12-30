@@ -2277,7 +2277,8 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Rooms/Room" unique_id=1333737115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2, 2.0912595, -6.636584)
+use_collision = true
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
@@ -2383,7 +2384,8 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Rooms/Room2" unique_id=1584893731]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2, 2.0912595, -6.636584)
+use_collision = true
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
@@ -2489,7 +2491,8 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Rooms/Room3" unique_id=1963736631]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2, 2.0912595, -6.636584)
+use_collision = true
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
@@ -2595,7 +2598,8 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Rooms/Room4" unique_id=1673273788]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2, 2.0912595, -6.636584)
+use_collision = true
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
@@ -2607,7 +2611,7 @@ size = Vector3(1.2, 1.2, 1)
 material = SubResource("StandardMaterial3D_toisw")
 
 [node name="Room5" type="Node3D" parent="Rooms" unique_id=1199043415]
-transform = Transform3D(-4.3711385e-08, -1, 4.3711392e-08, 1, -4.371139e-08, -4.371138e-08, 4.3711385e-08, 4.371139e-08, 1, 6.736803, 1.7000002, -15)
+transform = Transform3D(-4.3711385e-08, -1, 4.3711392e-08, 1, -4.371139e-08, -4.371138e-08, 4.3711385e-08, 4.371139e-08, 1, 6.736801, 1.6685003, -15)
 metadata/_edit_group_ = true
 
 [node name="Walls" type="CSGBox3D" parent="Rooms/Room5" unique_id=478850037]
@@ -2701,7 +2705,8 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Rooms/Room5" unique_id=769163224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2, 2.0912595, -6.636584)
+use_collision = true
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
@@ -2807,7 +2812,8 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Rooms/Room6" unique_id=776520940]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2, 2.0912595, -6.636584)
+use_collision = true
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
@@ -2913,7 +2919,8 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Rooms/Room7" unique_id=435571394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2, 2.0912595, -6.636584)
+use_collision = true
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
@@ -3019,7 +3026,8 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Rooms/Room8" unique_id=1658376928]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2, 2.0912595, -6.636584)
+use_collision = true
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
@@ -3125,7 +3133,8 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Rooms/Room9" unique_id=1192971509]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2, 2.0912595, -6.636584)
+use_collision = true
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
@@ -3231,7 +3240,8 @@ depth = 3.0
 material = SubResource("StandardMaterial3D_pxdem")
 
 [node name="Window" type="CSGBox3D" parent="Rooms/Room10" unique_id=735622066]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.0912595, -6.636584)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2, 2.0912595, -6.636584)
+use_collision = true
 size = Vector3(3, 3, 1)
 material = SubResource("StandardMaterial3D_br6nj")
 
@@ -3254,6 +3264,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89213896, 0)
 shape = SubResource("CylinderShape3D_3sgmx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Pipes/Pipe/CollisionShape3D" unique_id=390464302]
+mesh = SubResource("CylinderMesh_me6d6")
+
+[node name="Pipe9" type="StaticBody3D" parent="Rooms/Pipes" unique_id=1018449401]
+transform = Transform3D(-2.1855694e-08, 0.5, -2.1855694e-08, 0, -2.1855694e-08, -0.5, -0.5, -2.1855694e-08, 9.553427e-16, 6.900999, 9.209556, -8.768684)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/Pipes/Pipe9" unique_id=255488992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89213896, 0)
+shape = SubResource("CylinderShape3D_3sgmx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Pipes/Pipe9/CollisionShape3D" unique_id=915125740]
 mesh = SubResource("CylinderMesh_me6d6")
 
 [node name="Pipe2" type="StaticBody3D" parent="Rooms/Pipes" unique_id=1797377873]
@@ -3311,6 +3332,28 @@ shape = SubResource("CylinderShape3D_3sgmx")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Pipes/Pipe6/CollisionShape3D" unique_id=1046023229]
 mesh = SubResource("CylinderMesh_me6d6")
 
+[node name="Pipe10" type="StaticBody3D" parent="Rooms/Pipes" unique_id=431231917]
+transform = Transform3D(-2.1855694e-08, 0.5, -2.1855694e-08, 0, -2.1855694e-08, -0.5, -0.5, -2.1855694e-08, 9.553427e-16, 16.436789, 10.967017, 1.317009)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/Pipes/Pipe10" unique_id=1031479437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89213896, 0)
+shape = SubResource("CylinderShape3D_3sgmx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Pipes/Pipe10/CollisionShape3D" unique_id=451523126]
+mesh = SubResource("CylinderMesh_me6d6")
+
+[node name="Pipe11" type="StaticBody3D" parent="Rooms/Pipes" unique_id=593494747]
+transform = Transform3D(-2.1855694e-08, 0.5, -2.1855694e-08, 0, -2.1855694e-08, -0.5, -0.5, -2.1855694e-08, 9.553427e-16, 28.200466, 2.7539163, 3.6849842)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/Pipes/Pipe11" unique_id=755706216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89213896, 0)
+shape = SubResource("CylinderShape3D_3sgmx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Pipes/Pipe11/CollisionShape3D" unique_id=1228680600]
+mesh = SubResource("CylinderMesh_me6d6")
+
 [node name="Pipe7" type="StaticBody3D" parent="Rooms/Pipes" unique_id=1479320908]
 transform = Transform3D(-2.1855694e-08, 0.5, -2.1855694e-08, 0, -2.1855694e-08, -0.5, -0.5, -2.1855694e-08, 9.553427e-16, 19.296179, 19.938297, 1.317009)
 metadata/_edit_group_ = true
@@ -3337,7 +3380,7 @@ mesh = SubResource("CylinderMesh_me6d6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.663197, 0, 0)
 
 [node name="Column" type="StaticBody3D" parent="Rooms/Columns" unique_id=747659681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.260323, 1.4000001, 6.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.260323, 1.4000001, 6.289054)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/Columns/Column" unique_id=760575885]
@@ -3348,7 +3391,7 @@ shape = SubResource("CylinderShape3D_3sgmx")
 mesh = SubResource("CylinderMesh_ephds")
 
 [node name="Column2" type="StaticBody3D" parent="Rooms/Columns" unique_id=396800543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.260323, 1.4000001, 8.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.260323, 1.4000001, 8.6)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/Columns/Column2" unique_id=1909273162]
@@ -3359,7 +3402,7 @@ shape = SubResource("CylinderShape3D_3sgmx")
 mesh = SubResource("CylinderMesh_ephds")
 
 [node name="Column3" type="StaticBody3D" parent="Rooms/Columns" unique_id=872817490]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9.260323, 1.4000001, 10.3)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9.260323, 0.6854147, 10.3)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/Columns/Column3" unique_id=1193496669]
@@ -3378,6 +3421,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89213896, 0)
 shape = SubResource("CylinderShape3D_3sgmx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Columns/Column4/CollisionShape3D" unique_id=168935846]
+mesh = SubResource("CylinderMesh_ephds")
+
+[node name="Column9" type="StaticBody3D" parent="Rooms/Columns" unique_id=448555710]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 27.669006, 2.856895, 3.9033928)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/Columns/Column9" unique_id=376425706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89213896, 0)
+shape = SubResource("CylinderShape3D_3sgmx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Columns/Column9/CollisionShape3D" unique_id=1357129579]
 mesh = SubResource("CylinderMesh_ephds")
 
 [node name="Column5" type="StaticBody3D" parent="Rooms/Columns" unique_id=1778024308]

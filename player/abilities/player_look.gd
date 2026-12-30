@@ -16,6 +16,12 @@ var _level_pitch: float = 0.0          # head tilt we will end up with
 var _level_progress: float = 0.0       # 0 = started, 1 = upright
 var _level_duration: float = 0.0       # seconds this particular levelling takes
 
+## While anchored, only the head moves, within these limits (radians).
+var anchored := false
+var anchor_yaw := 0.0        # view angle relative to the body's forward
+var _yaw_limit := PI
+var _max_up := 0.0
+var _max_down := 0.0
 
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventMouseMotion) or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -24,7 +30,10 @@ func _input(event: InputEvent) -> void:
 	var yaw := deg_to_rad(-event.screen_relative.x * mouse_sens)
 	var pitch := deg_to_rad(-event.screen_relative.y * mouse_sens)
 	var head := player.head_pitch   # up/down always goes here
-
+	if anchored:
+		anchor_yaw = clampf(anchor_yaw + yaw, -_yaw_limit, _yaw_limit)
+		player.head_yaw.rotation.y = anchor_yaw
+		head.rotation.x = clampf(head.rotation.x + pitch, -_max_down, _max_up)
 	if player.roll.is_rolling():
 		# Look around freely; the roll keeps its direction.
 		player.roll.yaw += yaw
@@ -44,6 +53,23 @@ func _input(event: InputEvent) -> void:
 		player.rotate_around_middle(player.head_yaw.global_basis.x.normalized(), pitch)
 		player.flip_jump.add_pitch(pitch)
 
+## Locks the body so only the head looks around. Angles are in radians.
+func anchor(yaw: float, pitch: float, yaw_limit: float, up: float, down: float) -> void:
+	stop_levelling()
+	anchored = true
+	_yaw_limit = yaw_limit
+	_max_up = up
+	_max_down = down
+	anchor_yaw = clampf(yaw, -yaw_limit, yaw_limit)
+	player.head_yaw.rotation = Vector3(0.0, anchor_yaw, 0.0)
+	player.head_pitch.rotation.x = clampf(pitch, -down, up)
+
+## Frees the body again, turning it to face where the head was looking.
+func release_anchor() -> void:
+	anchored = false
+	var yaw := player.head_yaw.rotation.y
+	player.head_yaw.rotation.y = 0.0
+	player.rotate_around_middle(Vector3.UP, yaw)
 
 ## Flat basis: forward is where you look, right is the right of the screen.
 func heading() -> Basis:
@@ -89,6 +115,8 @@ func stop_levelling() -> void:
 # Roll upright while still looking the same way. Runs after a tilted landing,
 # or after crouch is pressed in mid-air.
 func post_move(delta: float) -> void:
+	if anchored:
+		return
 	if player.roll.is_rolling():
 		return   # the roll is in charge of rotation
 	if not player.is_on_floor() and not _air_levelling:

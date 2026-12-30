@@ -18,6 +18,7 @@ signal landed(fall_speed: float)
 @onready var view_model: Node3D = $Body/view_model
 @onready var collision: CollisionShape3D = $CollisionShape3D
 @onready var _capsule_mesh: Node3D = get_node_or_null("CollisionShape3D/MeshInstance3D")
+@onready var ledge_grabber: CollisionShape3D = $LedgeGrabber
 
 # Direct references for abilities that need to talk to each other.
 # They are filled in _ready() from the children of $Abilities.
@@ -30,6 +31,8 @@ var jump: PlayerJump
 var movement: PlayerMovement
 var dash: PlayerDash
 var flip_jump: PlayerFlipJump
+var ledge_grab: PlayerLedgeGrab
+var _grabber_offset: float
 
 ## Middle of the capsule, measured from the feet. The body flips around it.
 var middle: Vector3
@@ -45,6 +48,8 @@ func _ready() -> void:
 	collision.shape = collision.shape.duplicate()
 	stand_height = (collision.shape as CapsuleShape3D).height
 	middle = collision.position
+	_grabber_offset = ledge_grabber.position.y - middle.y
+	
 	# Stick to the floor on fast down ramps instead of skipping off them.
 	floor_snap_length = 0.5
 
@@ -62,6 +67,7 @@ func _ready() -> void:
 		elif child is PlayerMovement: movement = child
 		elif child is PlayerDash: dash = child
 		elif child is PlayerFlipJump: flip_jump = child
+		elif child is PlayerLedgeGrab: ledge_grab = child
 
 	_drivers = _abilities.duplicate()
 	_drivers.sort_custom(func(a, b): return a.drive_priority > b.drive_priority)
@@ -93,10 +99,15 @@ func _physics_process(delta: float) -> void:
 	var fall_speed := -velocity.y
 	move_and_slide()
 	if was_airborne and is_on_floor():
+		# Catching a ledge is a gentle touchdown: abilities still reset,
+		# but there's no fall damage and no hard-landing effects.
+		if ledge_grab and ledge_grab.is_hanging():
+			fall_speed = 0.0
 		for ability in _abilities:
 			ability.landed(fall_speed)
 		# Emitted after the abilities, so a landing roll has already started.
 		landed.emit(fall_speed)
+	
 		
 	# 4. Anything that needs the final position.
 	for ability in _abilities:
@@ -142,6 +153,10 @@ func is_upright() -> bool:
 ## straight, so floors and walls behave the same.
 func keep_capsule_upright() -> void:
 	collision.global_basis = Basis.IDENTITY
+	# The grabber sits straight above the capsule's middle in WORLD space,
+	# however far the root is tilted.
+	ledge_grabber.global_transform = Transform3D(
+			Basis.IDENTITY, to_global(middle) + Vector3.UP * _grabber_offset)
 
 
 ## Zeroes the head's yaw, offsetting the visuals so they don't visibly snap

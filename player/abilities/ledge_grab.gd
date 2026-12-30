@@ -16,24 +16,46 @@ func setup(owner_player: Player) -> void:
 	super(owner_player)
 	_grabber = player.get_node(grabber_name)
 	# Start off: it is only switched on once the player is airborne and falling.
-	_grabber.disabled = true
+	_set_active(false)
 
 
 ## Runs after the velocity is decided and before the body moves, so a jump
 ## from a ledge releases the disc on the very same tick.
 func pre_move(_delta: float) -> void:
-	# The disc is fixed at standing height and can't tumble with the body,
-	# so it stays off while crouched, sliding or flipping.
+	# Re-align first, in case something tilted the root this tick.
+	player.keep_capsule_upright()
+
+	# No is_upright() check anymore: the disc stays level on its own.
 	var capsule := player.collision.shape as CapsuleShape3D
 	var standing := is_equal_approx(capsule.height, player.stand_height)
-	var can_grab := standing and player.is_upright() and player.velocity.y <= 0.0
-
-	# "On floor" is fine only if that floor is the ledge we are hanging from.
-	# On real ground the disc is off, so it won't snag things at chest height.
+	var can_grab := standing and player.velocity.y <= 0.0
 	var airborne_or_hanging := not player.is_on_floor() or is_hanging()
+	var wanted := can_grab and airborne_or_hanging
 
-	_grabber.disabled = not (can_grab and airborne_or_hanging)
+	# Turning ON needs empty space. A disc that appears inside a wall gets
+	# pushed out by the physics engine, which makes grabbing unreliable.
+	# Once it's on, we don't re-check: resting on a ledge is a valid contact.
+	if wanted and _grabber.disabled:
+		wanted = _has_room()
 
+	_set_active(wanted)
+
+
+## True when nothing solid overlaps the spot the disc would occupy.
+func _has_room() -> bool:
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = _grabber.shape
+	query.transform = _grabber.global_transform
+	query.collision_mask = player.collision_mask
+	query.exclude = [player.get_rid()]   # don't detect ourselves
+	var space := player.get_world_3d().direct_space_state
+	return space.intersect_shape(query, 1).is_empty()
+
+
+## Single place that switches the grabber, so collision and mesh never disagree.
+func _set_active(active: bool) -> void:
+	_grabber.disabled = not active
+	_grabber.visible = active   # hiding the parent hides the child mesh too
 
 ## True when the disc (not the capsule) is what's holding the player up.
 func is_hanging() -> bool:
