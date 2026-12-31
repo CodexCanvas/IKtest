@@ -137,3 +137,11 @@ func direction_multiplier(world_dir: Vector3) -> float:
 	var at := clampf(angle / 45.0, 0.0, 4.0)
 	var index := mini(int(at), 3)
 	return lerpf(steps[index], steps[index + 1], at - index)
+
+
+## Debug overlay data. Running state and the top speed for the direction being held.
+func debug_info() -> Dictionary:
+	return {
+		"running": running,
+		"top speed": "%.1f" % top_speed(player.input_direction()),
+	}

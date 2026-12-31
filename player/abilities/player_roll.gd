@@ -89,3 +89,11 @@ func drive(delta: float) -> bool:
 		# Carry on running if a direction is still held.
 		player.movement.running = player.input_direction() != Vector3.ZERO
 	return true
+
+
+## Debug overlay data. "armed" = a crouch press is still waiting for the touchdown.
+func debug_info() -> Dictionary:
+	return {
+		"rolling": is_rolling(),
+		"armed": _armed_left > 0.0,
+	}

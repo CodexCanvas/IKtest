@@ -72,3 +72,12 @@ func _apply_jump_cut() -> void:
 	elif not Input.is_action_pressed("jump"):
 		player.velocity.y *= jump_cut
 		_can_cut = false
+
+
+## Debug overlay data. The forgiveness timers, plus any air jumps still available.
+func debug_info() -> Dictionary:
+	return {
+		"coyote": _coyote_left > 0.0,
+		"buffered": _buffer_left > 0.0,
+		"air jumps": _air_jumps_left,
+	}

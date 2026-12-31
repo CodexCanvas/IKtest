@@ -91,3 +91,11 @@ func _find_wall() -> Vector3:
 			continue
 		return normal
 	return Vector3.ZERO
+
+
+## Debug overlay data. Steering restrictions left over from the last wall jump.
+func debug_info() -> Dictionary:
+	return {
+		"locked": _lock_left > 0.0,
+		"wall blocked": _blocked_wall != Vector3.ZERO,
+	}

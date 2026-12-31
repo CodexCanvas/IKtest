@@ -48,3 +48,10 @@ func physics_update(_delta: float) -> void:
 	player.jump.lock_height()   # releasing jump must not trim the flip boost
 	player.movement.block_held_keys()   # no accidental backwards steering
 	_used = true
+
+
+## Debug overlay data. "used" resets when the next airtime starts.
+func debug_info() -> Dictionary:
+	return {
+		"used": _used,
+	}

@@ -169,3 +169,12 @@ func _has_room_to_untuck() -> bool:
 	var reach := Vector3.UP * ((player.stand_height - crouch_height) / 2.0)
 	return not player.test_move(player.global_transform, reach) \
 			and not player.test_move(player.global_transform, -reach)
+
+
+## Debug overlay data. "tucked" = shrunk mid-air; height is the current capsule height.
+func debug_info() -> Dictionary:
+	return {
+		"crouching": crouching,
+		"tucked": _tucked,
+		"height": "%.2f" % _height,
+	}

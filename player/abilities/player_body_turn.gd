@@ -59,3 +59,11 @@ func post_move(delta: float) -> void:
 			_catching_up = gap > deg_to_rad(1.0)   # stop once lined up
 
 	body.rotation.y = lerp_angle(body.rotation.y, target, 1.0 - exp(-speed * delta))
+
+
+## Debug overlay data. How the body is currently following the head.
+func debug_info() -> Dictionary:
+	return {
+		"backwards": walking_backwards,
+		"catching up": _catching_up,
+	}

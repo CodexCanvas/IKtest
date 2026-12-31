@@ -43,3 +43,10 @@ func landed(_fall_speed: float) -> void:
 ## Every tick, after move_and_slide().
 func post_move(_delta: float) -> void:
 	pass
+
+
+## Values the debug overlay shows for this ability, as {"label": value}.
+## Each ability reports its own state, so the overlay never reads private
+## variables and new abilities show up there without editing it.
+func debug_info() -> Dictionary:
+	return {}

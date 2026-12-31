@@ -422,3 +422,12 @@ func _place_hands() -> void:
 	var hands := Basis(right.cross(_normal), right, _normal)
 	_stick.global_basis = hands.scaled(player.view_model.global_basis.get_scale())
 	_stick.global_position = _point + right * 0.06   # centers the two hands
+
+
+## Debug overlay data. "slide block" = grabbing is still disabled by a recent slide.
+func debug_info() -> Dictionary:
+	return {
+		"hanging": is_hanging(),
+		"cooldown": _cooldown > 0.0,
+		"slide block": _slide_memory > 0.0,
+	}

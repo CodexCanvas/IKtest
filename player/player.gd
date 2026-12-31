@@ -123,6 +123,12 @@ func _apply_gravity(delta: float) -> void:
 	velocity += get_gravity() * movement.gravity_scale * delta
 
 
+## A copy of the ability list, in update order. A copy, so that whoever asks
+## (the debug overlay, for now) can't reorder or remove the real ones.
+func get_abilities() -> Array[PlayerAbility]:
+	return _abilities.duplicate()
+
+
 # --- Input helpers ---
 
 ## Raw movement keys as a 2D vector.

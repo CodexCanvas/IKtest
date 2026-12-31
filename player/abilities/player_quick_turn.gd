@@ -77,3 +77,10 @@ func _advance(delta: float) -> void:
 
 	player.look.turn_yaw(step)
 	player.body_turn.follow(body_follow_speed)
+
+
+## Debug overlay data. True while the 180 turn is playing.
+func debug_info() -> Dictionary:
+	return {
+		"turning": is_turning(),
+	}

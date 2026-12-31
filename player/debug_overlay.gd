@@ -1,6 +1,6 @@
 ## Debug overlay: shows live performance and player info, plus the debug camera's view.
 ## Press F3 while the game is running to show or hide it.
-## Press F4 to switch between the Player, Performance and System pages.
+## Press F4 to switch between the Player, Abilities, Input, Performance and System pages.
 ## Press F6 to print a batch of test messages for checking the console.
 ## Needs Godot 4.4 or newer.
 ## In the editor it shows sample text and a placeholder for the camera window.
@@ -42,8 +42,8 @@ extends CanvasLayer
 # Text colors for the info panel, written as BBCode color codes.
 const TITLE_COLOR: String = "#ffd166"  # Gold: the page title.
 const KEY_COLOR: String = "#8ecae6"    # Light blue: the name before the colon.
-const YES_COLOR: String = "#80ed99"    # Green.
-const NO_COLOR: String = "#ff8a80"     # Soft red.
+const TRUE_COLOR: String = "#80ed99"   # Green.
+const FALSE_COLOR: String = "#ff8a80"  # Soft red.
 
 # How close to an edge, in pixels, the mouse must be to resize instead of move.
 const RESIZE_MARGIN: float = 12.0
@@ -64,7 +64,7 @@ const CONSOLE_MAX_READ: int = 16000
 const TEST_KEY: Key = KEY_F6
 
 # Names shown at the top of the panel, in page order.
-const PAGE_NAMES: Array[String] = ["Player", "Performance", "System"]
+const PAGE_NAMES: Array[String] = ["Player", "Abilities", "Input", "Performance", "System"]
 
 # Milliseconds between text updates. Ten per second is readable and cheap.
 const REFRESH_MS: int = 100
@@ -280,11 +280,11 @@ func _colorize(line: String, is_title: bool) -> String:
 		var name_text := part.substr(0, colon + 1)
 		var value := part.substr(colon + 2)
 
-		# Yes and no get their own colors; other values keep the normal color.
-		if value.strip_edges() == "yes":
-			value = "[color=%s]%s[/color]" % [YES_COLOR, value]
-		elif value.strip_edges() == "no":
-			value = "[color=%s]%s[/color]" % [NO_COLOR, value]
+		# True and false get their own colors; other values keep the normal color.
+		if value.strip_edges() == "true":
+			value = "[color=%s]%s[/color]" % [TRUE_COLOR, value]
+		elif value.strip_edges() == "false":
+			value = "[color=%s]%s[/color]" % [FALSE_COLOR, value]
 
 		parts.append("[color=%s]%s[/color] %s" % [KEY_COLOR, name_text, value])
 
@@ -300,8 +300,8 @@ func _show_editor_preview() -> void:
 	# Sample text about as big as the Player page, the one shown on startup.
 	# The game replaces it with real values as soon as it runs.
 	_set_info_text("\n".join(PackedStringArray([
-		"Player (1/3)  -  F4: next page",
-		"FPS: 60  |  Paused: no",
+		"Player (1/5)  -  F4: next page",
+		"FPS: 60  |  Paused: false",
 		"",
 		"Position: 0.00, 0.00, 0.00",
 		"Velocity: 0.00, 0.00, 0.00",
@@ -310,12 +310,13 @@ func _show_editor_preview() -> void:
 		"Distance from origin: 0.00 m",
 		"Move input: 0.00, 0.00",
 		"",
-		"Floor: yes | Wall: no | Ceiling: no",
+		"Floor: true | Wall: false | Ceiling: false",
 		"Floor angle: 0.0 deg",
 		"Slide collisions: 1",
 		"Gravity: 9.80 m/s2",
 		"",
-		"Yaw: 0.0  |  Pitch: 0.0",
+		"Head yaw: 0.0  |  Head pitch: 0.0",
+		"Body yaw: 0.0",
 		"Looking at: CSGCombiner3D (3.00 m)",
 		"Animation: idle (0.00 s)",
 	])))
@@ -571,7 +572,7 @@ func _process(delta: float) -> void:
 	# Header shared by every page.
 	var lines: PackedStringArray = [
 		"%s (%d/%d)  -  F4: next page" % [PAGE_NAMES[_page], _page + 1, PAGE_NAMES.size()],
-		"FPS: %d  |  Paused: %s" % [Engine.get_frames_per_second(), _yes_no(get_tree().paused)],
+		"FPS: %d  |  Paused: %s" % [Engine.get_frames_per_second(), get_tree().paused],
 		"",
 	]
 
@@ -580,8 +581,12 @@ func _process(delta: float) -> void:
 		0:
 			_add_player_page(lines)
 		1:
-			_add_performance_page(lines)
+			_add_abilities_page(lines)
 		2:
+			_add_input_page(lines)
+		3:
+			_add_performance_page(lines)
+		4:
 			_add_system_page(lines)
 
 	_set_info_text("\n".join(lines))
@@ -684,9 +689,9 @@ func _add_player_page(lines: PackedStringArray) -> void:
 	# These reflect the player's last move_and_slide() call.
 	lines.append("")
 	lines.append("Floor: %s | Wall: %s | Ceiling: %s" % [
-		_yes_no(_player.is_on_floor()),
-		_yes_no(_player.is_on_wall()),
-		_yes_no(_player.is_on_ceiling()),
+		_player.is_on_floor(),
+		_player.is_on_wall(),
+		_player.is_on_ceiling(),
 	])
 
 	# The floor angle only means something while standing on a floor.
@@ -695,11 +700,15 @@ func _add_player_page(lines: PackedStringArray) -> void:
 	lines.append("Slide collisions: %d" % _player.get_slide_collision_count())
 	lines.append("Gravity: %.2f m/s2" % _player.get_gravity().length())
 
-	# Yaw is the body turning left/right; pitch is the head looking up/down.
-	# "head" has no declared type in the player, so the type is written here.
-	var pitch: float = _player.head.rotation_degrees.x
+	# The view is turned by two nodes: YRotator (left/right) and XRotator
+	# (up/down). These are their angles relative to the body.
 	lines.append("")
-	lines.append("Yaw: %.1f  |  Pitch: %.1f" % [_player.rotation_degrees.y, pitch])
+	lines.append("Head yaw: %.1f  |  Head pitch: %.1f" % [
+		_player.head_yaw.rotation_degrees.y,
+		_player.head_pitch.rotation_degrees.x,
+	])
+	# In mid-air the whole body turns instead, so it's worth seeing too.
+	lines.append("Body yaw: %.1f" % _player.global_rotation_degrees.y)
 	lines.append("Looking at: %s" % _describe_look_target())
 
 	# The player script allows for a missing AnimationPlayer, so check first.
@@ -736,7 +745,48 @@ func _describe_look_target() -> String:
 	return "%s (%.2f m)" % [hit.collider.name, from.distance_to(hit.position)]
 
 
-# Page 2: timings, rendering load, memory and object counts.
+# Page 2: one line per ability, built from what each one reports about itself.
+func _add_abilities_page(lines: PackedStringArray) -> void:
+	if not is_instance_valid(_player):
+		lines.append("Player: not found")
+		return
+
+	for ability in _player.get_abilities():
+		var info := ability.debug_info()
+		if info.is_empty():
+			continue  # Nothing to report, so don't waste a line.
+
+		var parts: PackedStringArray = []
+		for label: String in info:
+			parts.append("%s: %s" % [label, info[label]])
+		# " | " is what _colorize() splits on to color each pair.
+		lines.append("%s  -  %s" % [ability.name, " | ".join(parts)])
+
+
+# Page 3: every action of the InputMap, its bindings and whether it's held.
+func _add_input_page(lines: PackedStringArray) -> void:
+	for action in InputMap.get_actions():
+		# Godot adds its own "ui_" actions for menus; skip those.
+		if action.begins_with("ui_"):
+			continue
+
+		var keys: PackedStringArray = []
+		for event in InputMap.action_get_events(action):
+			keys.append(_event_name(event))
+		lines.append("%s (%s): %s" % [action, ", ".join(keys), Input.is_action_pressed(action)])
+
+
+# A short readable name for one binding, such as "W" or "Left Mouse Button".
+func _event_name(event: InputEvent) -> String:
+	var key := event as InputEventKey
+	if key and key.physical_keycode != KEY_NONE:
+		# Physical keys are positions; show the letter on the user's layout.
+		var code := DisplayServer.keyboard_get_keycode_from_physical(key.physical_keycode)
+		return OS.get_keycode_string(code)
+	return event.as_text()
+
+
+# Page 4: timings, rendering load, memory and object counts.
 # Some memory and orphan counters read 0 in exported release builds.
 func _add_performance_page(lines: PackedStringArray) -> void:
 	lines.append("Worst frame (last second): %.2f ms" % (_shown_worst_frame * 1000.0))
@@ -763,7 +813,7 @@ func _add_performance_page(lines: PackedStringArray) -> void:
 	lines.append("Collision pairs: %d" % _monitor(Performance.PHYSICS_3D_COLLISION_PAIRS))
 
 
-# Page 3: the fixed hardware lines, then settings that can change during play.
+# Page 5: the fixed hardware lines, then settings that can change during play.
 func _add_system_page(lines: PackedStringArray) -> void:
 	lines.append_array(_hardware_lines)
 
@@ -837,7 +887,3 @@ func _monitor(id: Performance.Monitor) -> float:
 # Formats a byte counter as KiB, MiB or GiB.
 func _size(id: Performance.Monitor) -> String:
 	return String.humanize_size(int(Performance.get_monitor(id)))
-
-
-func _yes_no(value: bool) -> String:
-	return "yes" if value else "no"

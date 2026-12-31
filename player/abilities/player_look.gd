@@ -256,3 +256,12 @@ func _begin_levelling() -> bool:
 func _clamp_pitch(value: float) -> float:
 	var limit := deg_to_rad(max_look_angle)
 	return clampf(value, -limit, limit)
+
+
+## Debug overlay data. Which look mode is active: hanging anchor or landing roll-upright.
+func debug_info() -> Dictionary:
+	return {
+		"anchored": anchored,
+		"levelling": _levelling,
+		"anchor yaw": "%.0f" % rad_to_deg(anchor_yaw),
+	}

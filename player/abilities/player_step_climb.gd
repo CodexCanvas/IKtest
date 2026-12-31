@@ -108,3 +108,10 @@ func _process(delta: float) -> void:
 	_offset = clampf(lerpf(_offset, 0.0, 1.0 - exp(-smooth_speed * delta)), -0.5, 0.5)
 	player.head_yaw.position.y = _offset
 	player.body.position.y = _offset
+
+
+## Debug overlay data. How far the view still lags behind the body after a step.
+func debug_info() -> Dictionary:
+	return {
+		"view offset": "%.2f" % _offset,
+	}

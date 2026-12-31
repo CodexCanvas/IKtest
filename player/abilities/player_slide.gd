@@ -77,3 +77,10 @@ func drive(delta: float) -> bool:
 		sliding = false
 		player.movement.running = false
 	return true
+
+
+## Debug overlay data. Whether the slide is currently steering the player.
+func debug_info() -> Dictionary:
+	return {
+		"sliding": sliding,
+	}

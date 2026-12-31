@@ -119,3 +119,12 @@ func _direction_just_pressed() -> bool:
 # Analog sticks snap to the nearest one.
 func _sector(keys: Vector2) -> int:
 	return posmod(roundi(keys.angle() / (PI / 4.0)), 8)
+
+
+## Debug overlay data. "cooling" counts the directions still on cooldown.
+func debug_info() -> Dictionary:
+	return {
+		"dashing": is_dashing(),
+		"armed": _armed,
+		"cooling": _cooldowns.values().filter(func(t): return t > 0.0).size(),
+	}
