@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://b488dut7e3n83" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="ArrayMesh" uid="uid://dv374ttnkdr7d" path="res://player/arms_array_mesh.res" id="2_g1dw6"]
 [ext_resource type="PackedScene" uid="uid://vhm5ibakfgp7" path="res://player/debug_overlay.tscn" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://de4d2esjb4epc" path="res://player/mouse_axis_settings.gd" id="4_rptt4"]
+[ext_resource type="Script" uid="uid://bhkedso74m30" path="res://player/mouse_settings.gd" id="4_uw77l"]
 [ext_resource type="Script" uid="uid://bcs5skmukkoet" path="res://player/abilities/player_look.gd" id="5_32hag"]
 [ext_resource type="Script" uid="uid://d2l5foqaugkvg" path="res://player/abilities/player_roll.gd" id="6_tqiix"]
 [ext_resource type="Script" uid="uid://blv1p8bd6yojy" path="res://player/abilities/player_crouch.gd" id="7_e7oew"]
 [ext_resource type="Script" uid="uid://cfui5u2i5584j" path="res://player/abilities/player_slide.gd" id="8_c35mf"]
 [ext_resource type="Script" uid="uid://0s3rq0w7baqo" path="res://player/abilities/player_wall_jump.gd" id="9_65viv"]
 [ext_resource type="Script" uid="uid://bowstq7bfbx8n" path="res://player/abilities/player_jump.gd" id="10_x7c3f"]
+[ext_resource type="Script" uid="uid://bbcdxn4ijlrd2" path="res://player/abilities/player_quick_turn.gd" id="11_7pqkx"]
 [ext_resource type="Script" uid="uid://djj27slmu2ldo" path="res://player/abilities/player_movement.gd" id="11_bjvpn"]
 [ext_resource type="Script" uid="uid://dewmwptoiswwh" path="res://player/abilities/player_dash.gd" id="12_s7qer"]
 [ext_resource type="Script" uid="uid://b2dvi8vo4l5ap" path="res://player/abilities/player_flip_jump.gd" id="13_g4c7l"]
@@ -33,19 +36,6 @@ albedo_color = Color(0, 0.63529414, 1, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_yw30f"]
 material = SubResource("StandardMaterial3D_oul6g")
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_g4c7l"]
-height = 0.1
-radius = 0.6
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knn7v"]
-albedo_color = Color(0, 0.63529414, 1, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_7pqkx"]
-material = SubResource("StandardMaterial3D_knn7v")
-top_radius = 0.6
-bottom_radius = 0.6
-height = 0.1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tqiix"]
 albedo_color = Color(0, 0.63529414, 1, 1)
@@ -221,6 +211,27 @@ _data = {
 &"swing_02": SubResource("Animation_cdtcq")
 }
 
+[sub_resource type="Resource" id="Resource_rptt4"]
+script = ExtResource("4_rptt4")
+metadata/_custom_type_script = "uid://de4d2esjb4epc"
+
+[sub_resource type="Resource" id="Resource_b8hi5"]
+script = ExtResource("4_rptt4")
+
+[sub_resource type="Resource" id="Resource_2uvqg"]
+script = ExtResource("4_rptt4")
+
+[sub_resource type="Resource" id="Resource_1s1yo"]
+script = ExtResource("4_rptt4")
+
+[sub_resource type="Resource" id="Resource_5ejfk"]
+script = ExtResource("4_uw77l")
+ground_x = SubResource("Resource_2uvqg")
+ground_y = SubResource("Resource_1s1yo")
+air_x = SubResource("Resource_rptt4")
+air_y = SubResource("Resource_b8hi5")
+metadata/_custom_type_script = "uid://bhkedso74m30"
+
 [node name="Player" type="CharacterBody3D" unique_id=1434739720]
 collision_layer = 256
 collision_mask = 65537
@@ -235,16 +246,6 @@ metadata/_edit_group_ = true
 transparency = 0.9
 cast_shadow = 0
 mesh = SubResource("CapsuleMesh_yw30f")
-
-[node name="LedgeGrabber" type="CollisionShape3D" parent="." unique_id=2115444738]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.1311234)
-visible = false
-shape = SubResource("CylinderShape3D_g4c7l")
-disabled = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="LedgeGrabber" unique_id=1166635799]
-transparency = 0.9
-mesh = SubResource("CylinderMesh_7pqkx")
 
 [node name="Head" type="Node3D" parent="." unique_id=289882775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -431,13 +432,13 @@ autoplay = &"idle"
 
 [node name="Look" type="Node" parent="Abilities" unique_id=1621050360]
 script = ExtResource("5_32hag")
+settings = SubResource("Resource_5ejfk")
 
 [node name="Roll" type="Node" parent="Abilities" unique_id=1511298773]
 script = ExtResource("6_tqiix")
 
 [node name="Crouch" type="Node" parent="Abilities" unique_id=1526679684]
 script = ExtResource("7_e7oew")
-crouch_boost_min = 1.0
 
 [node name="Slide" type="Node" parent="Abilities" unique_id=316118522]
 script = ExtResource("8_c35mf")
@@ -447,12 +448,17 @@ script = ExtResource("9_65viv")
 
 [node name="Jump" type="Node" parent="Abilities" unique_id=130677246]
 script = ExtResource("10_x7c3f")
+coyote_time = 0.2
 
 [node name="Movement" type="Node" parent="Abilities" unique_id=619126409]
 script = ExtResource("11_bjvpn")
 
 [node name="Dash" type="Node" parent="Abilities" unique_id=1020718063]
 script = ExtResource("12_s7qer")
+
+[node name="QuickTurn" type="Node" parent="Abilities" unique_id=215067472]
+script = ExtResource("11_7pqkx")
+turn_duration = 0.15
 
 [node name="FlipJump" type="Node" parent="Abilities" unique_id=131293749]
 script = ExtResource("13_g4c7l")
@@ -469,6 +475,8 @@ step_height = 0.7
 
 [node name="LedgeHang" type="Node" parent="Abilities" unique_id=1260147690]
 script = ExtResource("15_knn7v")
+aim_tolerance = 0.5
+corner_turn_speed = 0.1
 
 [node name="CameraRig" type="Node" parent="." unique_id=87453205]
 script = ExtResource("15_e7oew")

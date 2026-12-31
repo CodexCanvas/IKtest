@@ -20,8 +20,22 @@ extends PlayerAbility
 @export var snap_speed: float = 15.0       # how fast we settle into place
 @export var shimmy_speed: float = 2.5
 @export_range(0, 180) var max_look_yaw: float = 180.0   # each side of the wall
-@export_range(0, 90) var max_look_up: float = 70.0
+@export_range(0, 150) var max_look_up: float = 150.0   # past 90 = behind you
 @export_range(0, 90) var max_look_down: float = 60.0
+
+## Horizontal gap to the hanging spot above which shimmying pauses.
+@export var max_hand_lag: float = 0.35
+## Blocked for this long = hands go back to the last spot the body reached.
+@export var stuck_time: float = 0.3
+
+@export_group("Aim")
+## How far the ledge edge may be from the screen's center ray, in metres.
+@export var aim_tolerance: float = 0.25
+
+@export_group("Clearance")
+@export var hand_radius: float = 0.08      # free space needed above the edge
+@export var leg_clearance: float = 0.5     # lowest part of the body not checked
+@export_range(0.1, 1.0) var body_radius_scale: float = 0.8
 
 @export_group("Leaving")
 @export_range(0, 180) var look_away_angle: float = 60.0  # beyond this, jump = leap
@@ -57,6 +71,17 @@ var _stick: Node3D            # IK targets for both hands are its children
 var _stick_rest: Transform3D  # restored when we let go
 var _slide_memory := 0.0
 var _body_yaw := 0.0
+var _safe_point: Vector3        # last ledge spot the body actually reached
+var _safe_normal: Vector3
+var _stuck := 0.0               # seconds the body has been unable to follow
+# Invisible shapes used only to ask "is this space empty?".
+var _hand_shape := SphereShape3D.new()
+var _body_shape := CapsuleShape3D.new()
+
+## True while holding a ledge.
+func is_hanging() -> bool:
+	return _hanging
+
 
 func _init() -> void:
 	drive_priority = 1000     # must beat every other driver
@@ -152,9 +177,48 @@ func _find_ledge(from: Vector3, direction: Vector3, low: float, high: float) -> 
 		var face := _wall_ray.get_collision_point()
 
 		var top := _find_top(face, normal, low - 0.05, high)
-		if top != -INF:
-			return {"point": Vector3(face.x, top, face.z), "normal": normal}
+		if top == -INF:
+			continue
+		var point := Vector3(face.x, top, face.z)
+		# Reject edges buried in other geometry, or with no room to hang.
+		if _is_clear(point, normal):
+			return {"point": point, "normal": normal}
 	return {}
+
+
+## True if both the hands (just above the edge) and the hanging body fit.
+func _is_clear(point: Vector3, normal: Vector3) -> bool:
+	_hand_shape.radius = hand_radius
+	if not _is_empty(_hand_shape, point + Vector3.UP * (hand_radius + 0.03)):
+		return false
+
+	# The legs are skipped, so low ledges near the floor still work.
+	var capsule := player.collision.shape as CapsuleShape3D
+	_body_shape.radius = capsule.radius * body_radius_scale
+	_body_shape.height = maxf(player.stand_height - leg_clearance, _body_shape.radius * 2.0)
+	var center := point + normal * hang_distance
+	center.y = point.y - hang_depth + leg_clearance + _body_shape.height / 2.0
+	return _is_empty(_body_shape, center)
+
+
+## True if the shape, placed at "center", touches nothing on the ledge mask.
+func _is_empty(shape: Shape3D, center: Vector3) -> bool:
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.transform = Transform3D(Basis.IDENTITY, center)
+	query.collision_mask = ledge_mask
+	query.exclude = [player.get_rid()]
+	return player.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+## True if the center of the screen is on (or very near) this spot.
+func _is_aimed_at(point: Vector3) -> bool:
+	var camera := player.get_viewport().get_camera_3d()
+	var to_point := point - camera.global_position
+	var view := -camera.global_basis.z.normalized()
+	var along := to_point.dot(view)
+	# Behind the camera never counts. Otherwise measure the miss distance.
+	return along > 0.0 and (to_point - view * along).length() <= aim_tolerance
 
 
 ## Casts down at several depths behind the face. Returns the height of the
@@ -175,6 +239,10 @@ func _find_top(face: Vector3, normal: Vector3, low: float, high: float) -> float
 
 
 func _try_grab() -> void:
+	# Crouching (tuck jumps, sliding) never grabs.
+	if player.crouch.crouching:
+		return
+
 	# There's no direct link to the slide ability yet, so detect it by its
 	# effects: a shrunk capsule moving fast.
 	var capsule := player.collision.shape as CapsuleShape3D
@@ -207,7 +275,9 @@ func _try_grab() -> void:
 func _is_facing(ledge: Dictionary) -> bool:
 	if ledge.is_empty():
 		return false
-	return _view_forward().angle_to(-ledge.normal) <= deg_to_rad(grab_facing_angle)
+	if _view_forward().angle_to(-ledge.normal) > deg_to_rad(grab_facing_angle):
+		return false
+	return _is_aimed_at(ledge.point)
 
 
 ## A jump is not "walking off", so forget the floor when moving upward.
@@ -222,6 +292,9 @@ func _grab(ledge: Dictionary) -> void:
 	_hanging = true
 	_point = ledge.point
 	_normal = ledge.normal
+	_safe_point = _point
+	_safe_normal = _normal
+	_stuck = 0.0
 	player.velocity = Vector3.ZERO
 
 	# Read the view BEFORE standing the body upright.
@@ -258,7 +331,21 @@ func _update_hang(delta: float) -> void:
 		_release()
 		return
 
-	_shimmy(delta)
+	# Only move the hands on while the body is keeping up with them.
+	# Height is ignored: the floor may stop the legs on low ledges.
+	var gap := _point + _normal * hang_distance - _feet()
+	gap.y = 0.0
+	if gap.length() <= max_hand_lag:
+		_stuck = 0.0
+		_safe_point = _point
+		_safe_normal = _normal
+		_shimmy(delta)
+	else:
+		_stuck += delta
+		if _stuck >= stuck_time:   # something is in the way: take the move back
+			_point = _safe_point
+			_normal = _safe_normal
+			_stuck = 0.0
 
 	# Ease toward the hanging spot. Crouch still shrinks the capsule by itself.
 	var target := _point + _normal * hang_distance
@@ -311,7 +398,10 @@ func _turn_to(ledge: Dictionary) -> void:
 
 
 func _jump_off() -> void:
-	if absf(player.look.anchor_yaw) <= deg_to_rad(look_away_angle):
+	# Judge by where the view really points: looking up past 90 means behind.
+	var view := -player.head_pitch.global_basis.z
+	var flat := Vector3(view.x, 0.0, view.z).normalized()
+	if flat.angle_to(-_normal) <= deg_to_rad(look_away_angle):
 		# Facing the wall: jump just high enough to clear the ledge.
 		var gravity := -player.get_gravity().y * player.movement.gravity_scale
 		player.velocity = Vector3.UP * sqrt(2.0 * gravity * (hang_depth + 0.35))

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MouseSettings" format=3 uid="uid://bjiuipjelnasy"]
+
+[ext_resource type="Script" uid="uid://bhkedso74m30" path="res://player/mouse_settings.gd" id="1_0wfcn"]
+
+[resource]
+script = ExtResource("1_0wfcn")
+horizontal_multiplier = 1.1
+vertical_multiplier = 0.7
+metadata/_custom_type_script = "uid://bhkedso74m30"

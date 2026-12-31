@@ -2,10 +2,12 @@ class_name PlayerLook
 extends PlayerAbility
 ## Mouse look, mid-air flipping, and rolling back upright.
 
-@export var mouse_sens: float = 0.3         # degrees turned per pixel of mouse movement
+@export var settings: MouseSettings         # empty = built-in defaults
 @export var max_look_angle: float = 89.0    # up/down limit while on the ground
 @export var level_out_time: float = 0.6     # seconds to right yourself after landing upside down
 @export var air_level_time: float = 0.25    # the same, when asked for in mid-air
+## How far the horizon may tilt while hanging, in degrees each way. 0 = level.
+@export_range(0.0, 180.0) var max_anchored_roll: float = 45.0
 
 var _levelling: bool = false           # currently rolling upright
 var _air_levelling: bool = false       # crouch asked for a mid-air reorient
@@ -22,19 +24,54 @@ var anchor_yaw := 0.0        # view angle relative to the body's forward
 var _yaw_limit := PI
 var _max_up := 0.0
 var _max_down := 0.0
+var _anchor_pitch := 0.0      # may go past 90 degrees (looking over backwards)
+var _anchor_roll := 0.0
 
+var _raw := Vector2.ZERO       # mouse pixels received since the last frame
+var _pending := Vector2.ZERO   # pixels not yet applied (smoothing)
+
+func setup(owner_player: Player) -> void:
+	super(owner_player)
+	if settings == null:
+		settings = MouseSettings.new()
+
+
+# Only collect here. Everything is applied once per frame in _process().
 func _input(event: InputEvent) -> void:
-	if not (event is InputEventMouseMotion) or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		# screen_relative is raw mouse movement, unaffected by window stretching.
+		_raw += event.screen_relative
+
+
+# Runs every rendered frame (not the physics tick), so aiming stays responsive.
+func _process(delta: float) -> void:
+	if player == null or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		_raw = Vector2.ZERO   # don't let old movement jump the view later
+		_pending = Vector2.ZERO
 		return
-	# screen_relative is raw mouse movement, unaffected by window stretching.
-	var yaw := deg_to_rad(-event.screen_relative.x * mouse_sens)
-	var pitch := deg_to_rad(-event.screen_relative.y * mouse_sens)
+
+	# Ground or air decides which pair of axis settings applies this frame.
+	var airborne := not player.is_on_floor()
+	var x := settings.x_axis(airborne)
+	var y := settings.y_axis(airborne)
+
+	_pending += _raw
+	_raw = Vector2.ZERO
+	# Release all or part of the waiting movement; each axis smooths on its own.
+	var step := _pending * Vector2(x.smoothing_weight(delta), y.smoothing_weight(delta))
+	_pending -= step
+	if step == Vector2.ZERO:
+		return
+
+	_apply_look(x.to_angle(step.x, delta), y.to_angle(step.y, delta))
+
+
+# Hands the rotation to whatever currently owns the view. Angles in radians.
+func _apply_look(yaw: float, pitch: float) -> void:
 	var head := player.head_pitch   # up/down always goes here
 	if anchored:
-		anchor_yaw = clampf(anchor_yaw + yaw, -_yaw_limit, _yaw_limit)
-		player.head_yaw.rotation.y = anchor_yaw
-		head.rotation.x = clampf(head.rotation.x + pitch, -_max_down, _max_up)
-	if player.roll.is_rolling():
+		_look_anchored(yaw, pitch)
+	elif player.roll.is_rolling():
 		# Look around freely; the roll keeps its direction.
 		player.roll.yaw += yaw
 		head.rotation.x = _clamp_pitch(head.rotation.x + pitch)
@@ -62,14 +99,67 @@ func anchor(yaw: float, pitch: float, yaw_limit: float, up: float, down: float) 
 	_max_down = down
 	anchor_yaw = clampf(yaw, -yaw_limit, yaw_limit)
 	player.head_yaw.rotation = Vector3(0.0, anchor_yaw, 0.0)
-	player.head_pitch.rotation.x = clampf(pitch, -down, up)
+	_anchor_pitch = clampf(pitch, -down, up)
+	_anchor_roll = 0.0
+	player.head_pitch.rotation = Vector3(_anchor_pitch, 0.0, 0.0)
 
 ## Frees the body again, turning it to face where the head was looking.
+## Any roll built up while hanging moves to the body, so the view doesn't jump.
 func release_anchor() -> void:
 	anchored = false
+	var head := player.head_pitch
 	var yaw := player.head_yaw.rotation.y
 	player.head_yaw.rotation.y = 0.0
 	player.rotate_around_middle(Vector3.UP, yaw)
+
+	# The head keeps a normal pitch; anything beyond it, and any roll, moves to
+	# the body so that the view stays exactly the same.
+	var pitch := _anchor_pitch
+	var kept := _clamp_pitch(pitch)
+	if is_zero_approx(_anchor_roll) and is_equal_approx(kept, pitch):
+		return
+	var tilt := Basis(Vector3.RIGHT, pitch) * Basis(Vector3.BACK, _anchor_roll) \
+			* Basis(Vector3.RIGHT, -kept)
+	head.rotation = Vector3(kept, 0.0, 0.0)
+	player.set_body_around_middle(player.global_basis * tilt)
+
+
+# Mid-air style look for a locked body: the mouse follows the rolled screen and
+# the horizon tilts as you circle. Angles are tracked directly (never read back
+# from a basis), so looking past straight up can't flip or jump.
+func _look_anchored(yaw: float, pitch: float) -> void:
+	var cos_roll := cos(_anchor_roll)
+	var sin_roll := sin(_anchor_roll)
+	# Past vertical you're upside down, so left and right swap.
+	var side := 1.0 if cos(_anchor_pitch) >= 0.0 else -1.0
+	var turn := (pitch * sin_roll + yaw * cos_roll) * side
+
+	var old_yaw := anchor_yaw
+	var old_pitch := _anchor_pitch
+	anchor_yaw = clampf(anchor_yaw + turn, -_yaw_limit, _yaw_limit)
+	_anchor_pitch = clampf(_anchor_pitch + pitch * cos_roll - yaw * sin_roll,
+			-_max_down, _max_up)
+	# Turning while looking up or down is what tilts the horizon.
+	var max_roll := deg_to_rad(max_anchored_roll)
+	_anchor_roll = clampf(_anchor_roll + (anchor_yaw - old_yaw) * sin(old_pitch),
+			-max_roll, max_roll)
+
+	player.head_yaw.rotation.y = anchor_yaw
+	player.head_pitch.rotation = Vector3(_anchor_pitch, 0.0, _anchor_roll)
+
+
+## Turns the view left/right by an angle in radians, from code (not the mouse).
+## Picks whatever currently owns the yaw, just like mouse look does.
+func turn_yaw(yaw: float) -> void:
+	if _levelling:
+		_level_yaw += yaw   # still righting ourselves: move the destination
+	elif player.is_on_floor():
+		# Only the head turns; PlayerBodyTurn brings the body along.
+		player.head_yaw.rotation.y = wrapf(player.head_yaw.rotation.y + yaw, -PI, PI)
+	else:
+		# Airborne: the whole player turns, camera and body together.
+		player.rotate_around_middle(player.global_basis.y.normalized(), yaw)
+
 
 ## Flat basis: forward is where you look, right is the right of the screen.
 func heading() -> Basis:

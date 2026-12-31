@@ -11,6 +11,13 @@ extends PlayerAbility
 var walking_backwards: bool = false
 
 var _catching_up: bool = false   # standing turn in progress
+var _follow_speed: float = 0.0   # above 0 = another ability asked us to follow
+
+
+## Makes the body chase the view this tick, ignoring turn_threshold.
+## Must be called every tick for as long as it should last.
+func follow(speed: float) -> void:
+	_follow_speed = speed
 
 
 func post_move(delta: float) -> void:
@@ -21,6 +28,12 @@ func post_move(delta: float) -> void:
 	var body := player.body
 	var head := player.head_yaw.rotation.y
 	var target := body.rotation.y
+	# Read the follow request and clear it, so it only lasts this tick.
+	var speed := turn_speed
+	var forced := _follow_speed > 0.0
+	if forced:
+		speed = _follow_speed
+		_follow_speed = 0.0
 
 	if player.roll.is_rolling() or not player.is_upright():
 		# In the air the whole player rotates, so the body keeps its offset.
@@ -34,6 +47,9 @@ func post_move(delta: float) -> void:
 		target = head
 		if not walking_backwards:
 			target += atan2(-keys.x, -keys.y)   # add the walking angle
+	elif forced:
+		_catching_up = true   # if interrupted, the normal catch-up finishes it
+		target = head
 	else:
 		var gap := absf(angle_difference(body.rotation.y, head))
 		if gap > deg_to_rad(turn_threshold):
@@ -42,4 +58,4 @@ func post_move(delta: float) -> void:
 			target = head
 			_catching_up = gap > deg_to_rad(1.0)   # stop once lined up
 
-	body.rotation.y = lerp_angle(body.rotation.y, target, 1.0 - exp(-turn_speed * delta))
+	body.rotation.y = lerp_angle(body.rotation.y, target, 1.0 - exp(-speed * delta))
