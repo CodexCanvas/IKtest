@@ -67,3 +67,10 @@ func debug_info() -> Dictionary:
 		"backwards": walking_backwards,
 		"catching up": _catching_up,
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"backwards": "Walking backwards.",
+		"catching up": "The body is swinging round to the head.",
+	}

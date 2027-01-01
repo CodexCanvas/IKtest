@@ -97,3 +97,10 @@ func debug_info() -> Dictionary:
 		"rolling": is_rolling(),
 		"armed": _armed_left > 0.0,
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"rolling": "A landing roll is playing.",
+		"armed": "A crouch press is waiting for the touchdown.",
+	}

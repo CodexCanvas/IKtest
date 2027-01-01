@@ -55,3 +55,9 @@ func debug_info() -> Dictionary:
 	return {
 		"used": _used,
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"used": "The flip jump of this airtime is spent.",
+	}

@@ -84,3 +84,9 @@ func debug_info() -> Dictionary:
 	return {
 		"sliding": sliding,
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"sliding": "The slide is steering the player.",
+	}

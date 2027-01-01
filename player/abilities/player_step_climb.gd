@@ -115,3 +115,9 @@ func debug_info() -> Dictionary:
 	return {
 		"view offset": "%.2f" % _offset,
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"view offset": "How far the view lags behind the body after a step.",
+	}

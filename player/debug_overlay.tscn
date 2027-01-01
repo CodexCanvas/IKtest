@@ -1,14 +1,69 @@
 [gd_scene format=3 uid="uid://vhm5ibakfgp7"]
 
-[ext_resource type="Script" uid="uid://bcs3x2sqelw1" path="res://player/debug_overlay.gd" id="1_y27iv"]
+[ext_resource type="Script" uid="uid://dvnb5mvkn4eje" path="res://player/debug/camera_panel.gd" id="camera"]
+[ext_resource type="Script" uid="uid://diknk2u8v02q5" path="res://player/debug/console_panel.gd" id="console"]
+[ext_resource type="Script" uid="uid://cfar7lhtg27lo" path="res://player/debug/info_panel.gd" id="info"]
+[ext_resource type="Script" uid="uid://bjpecm16mwwq8" path="res://player/debug/input_panel.gd" id="input"]
+[ext_resource type="Script" uid="uid://bcs3x2sqelw1" path="res://player/debug_overlay.gd" id="overlay"]
+[ext_resource type="Script" uid="uid://d3rx2i22665ni" path="res://player/debug/pages/abilities_page.gd" id="p_abil"]
+[ext_resource type="Script" uid="uid://7gmjtq5vdg0f" path="res://player/debug/pages/performance_page.gd" id="p_perf"]
+[ext_resource type="Script" uid="uid://ryaefbg0a1hg" path="res://player/debug/pages/player_page.gd" id="p_player"]
+[ext_resource type="Script" uid="uid://156eniopdw3q" path="res://player/debug/pages/system_page.gd" id="p_sys"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y27iv"]
+[sub_resource type="StyleBoxEmpty" id="empty"]
 
-[node name="DebugOverlay" type="CanvasLayer" unique_id=572344928]
+[node name="DebugOverlay" type="CanvasLayer" unique_id=1662264188]
 layer = 100
-script = ExtResource("1_y27iv")
+script = ExtResource("overlay")
 
-[node name="InfoPanel" type="PanelContainer" parent="." unique_id=834986957]
+[node name="Pages" type="Node" parent="." unique_id=1642533819]
+unique_name_in_owner = true
+
+[node name="PlayerPage" type="Node" parent="Pages" unique_id=881881297]
+script = ExtResource("p_player")
+title = "Player"
+
+[node name="AbilitiesPage" type="Node" parent="Pages" unique_id=1691383430]
+script = ExtResource("p_abil")
+title = "Abilities"
+
+[node name="PerformancePage" type="Node" parent="Pages" unique_id=1021141805]
+script = ExtResource("p_perf")
+title = "Performance"
+
+[node name="SystemPage" type="Node" parent="Pages" unique_id=1385716565]
+script = ExtResource("p_sys")
+title = "System"
+
+[node name="ConsolePanel" type="PanelContainer" parent="." unique_id=583878372]
+unique_name_in_owner = true
+offset_right = 867.0
+offset_bottom = 468.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("empty")
+script = ExtResource("console")
+resizable = false
+allow_offscreen = true
+
+[node name="ConsoleText" type="RichTextLabel" parent="ConsolePanel" unique_id=1188026903]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7058824)
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/normal_font_size = 10
+text = "5 paragraphs of Lorem Ipsum
+Nesciunt saepe adipisci eveniet quis assumenda ducimus. Hic quo similique consectetur excepturi. Optio eos molestias consequatur.
+
+Ut ipsam molestiae repellendus. Dolorem sapiente dolorum minus qui sequi fugit. Quia similique tempora fugit. Dicta inventore et quidem. Facilis temporibus ad sequi fuga voluptatibus.
+
+Deleniti doloremque delectus sapiente consequatur fugiat est magni rerum. Fugit nihil optio magni nostrum sint quis possimus. Voluptas quis amet sit fugit corrupti rerum sed. Enim sequi cumque sint sequi necessitatibus natus dolore. Et rerum aut officiis facilis dolorem esse consequatur.
+
+Beatae porro voluptas odit. Modi fugiat aperiam voluptas sed. Consectetur quas pariatur quaerat non. Dolor repudiandae est tenetur. Nisi sit omnis quibusdam vel consectetur quibusdam. Ullam omnis doloribus sed.
+
+Quia et in in ducimus voluptas rerum sunt. Blanditiis quo perferendis incidunt omnis repellat tenetur nobis. Quos veritatis quos soluta illo quod corrupti quam error."
+
+[node name="InfoPanel" type="PanelContainer" parent="." unique_id=920418652]
 unique_name_in_owner = true
 anchors_preset = 6
 anchor_left = 1.0
@@ -16,37 +71,87 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -285.0
-offset_top = -217.0
-offset_bottom = 217.0
+offset_top = -324.0
+offset_bottom = 144.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("info")
 
-[node name="InfoLabel" type="RichTextLabel" parent="InfoPanel" unique_id=1448790108]
+[node name="VBox" type="VBoxContainer" parent="InfoPanel" unique_id=1653533026]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Header" type="HBoxContainer" parent="InfoPanel/VBox" unique_id=1091218440]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Player (1/3)  -  F4: next page
-FPS: 60  |  Paused: no
+mouse_filter = 2
 
-Position: 0.00, 0.00, 0.00
-Velocity: 0.00, 0.00, 0.00
-Ground speed: 0.00 m/s
-Real speed: 0.00 m/s
-Distance from origin: 0.00 m
-Move input: 0.00, 0.00
+[node name="PrevKey" type="Label" parent="InfoPanel/VBox/Header" unique_id=904623152]
+unique_name_in_owner = true
+layout_mode = 2
+text = "F2  -"
 
-On floor: yes  |  Wall: no  |  Ceiling: no
-Floor angle: 0.0 deg
-Slide collisions: 1
-Gravity: 9.80 m/s2
-
-Yaw: 0.0  |  Pitch: 0.0
-Looking at: CSGCombiner3D (3.00 m)
-Animation: idle (0.00 s)"
+[node name="PageName" type="Label" parent="InfoPanel/VBox/Header" unique_id=1213592609]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+text = "Player"
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="CameraView" type="SubViewportContainer" parent="." unique_id=704042076]
+[node name="NextKey" type="Label" parent="InfoPanel/VBox/Header" unique_id=875308798]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-  F4"
+
+[node name="Status" type="RichTextLabel" parent="InfoPanel/VBox" unique_id=1689096736]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+hint_underlined = false
+
+[node name="Body" type="RichTextLabel" parent="InfoPanel/VBox" unique_id=2014078640]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+hint_underlined = false
+
+[node name="InputPanel" type="PanelContainer" parent="." unique_id=1605162092]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -285.0
+offset_top = -180.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("input")
+
+[node name="InputList" type="RichTextLabel" parent="InputPanel" unique_id=2115911442]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+hint_underlined = false
+
+[node name="CameraPanel" type="PanelContainer" parent="." unique_id=618480566]
 unique_name_in_owner = true
 anchors_preset = 2
 anchor_top = 1.0
@@ -55,24 +160,21 @@ offset_top = -180.0
 offset_right = 320.0
 grow_vertical = 0
 mouse_filter = 2
+theme_override_styles/panel = SubResource("empty")
+script = ExtResource("camera")
+
+[node name="CameraView" type="SubViewportContainer" parent="CameraPanel" unique_id=773645388]
+layout_mode = 2
+mouse_filter = 2
 stretch = true
 
-[node name="View" type="SubViewport" parent="CameraView" unique_id=1848339524]
+[node name="View" type="SubViewport" parent="CameraPanel/CameraView" unique_id=1000462076]
 unique_name_in_owner = true
 handle_input_locally = false
+gui_disable_input = true
 size = Vector2i(320, 180)
 render_target_update_mode = 4
 
-[node name="ConsolePanel" type="PanelContainer" parent="." unique_id=1635219840]
+[node name="MirrorCamera" type="Camera3D" parent="CameraPanel/CameraView/View" unique_id=893275337]
 unique_name_in_owner = true
-offset_right = 867.0
-offset_bottom = 468.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_y27iv")
-
-[node name="ConsoleText" type="RichTextLabel" parent="ConsolePanel" unique_id=817921190]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7058824)
-theme_override_constants/shadow_outline_size = 2
-theme_override_font_sizes/normal_font_size = 10
+current = true

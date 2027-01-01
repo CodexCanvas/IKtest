@@ -178,3 +178,11 @@ func debug_info() -> Dictionary:
 		"tucked": _tucked,
 		"height": "%.2f" % _height,
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"crouching": "Crouched or half raised.",
+		"tucked": "Crouched in mid-air.",
+		"height": "Current capsule height, in metres.",
+	}

@@ -145,3 +145,10 @@ func debug_info() -> Dictionary:
 		"running": running,
 		"top speed": "%.1f" % top_speed(player.input_direction()),
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"running": "Running speed is active.",
+		"top speed": "Top speed for the direction held, in m/s.",
+	}

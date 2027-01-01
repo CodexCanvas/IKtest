@@ -431,3 +431,11 @@ func debug_info() -> Dictionary:
 		"cooldown": _cooldown > 0.0,
 		"slide block": _slide_memory > 0.0,
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"hanging": "Holding a ledge.",
+		"cooldown": "Just let go, so it cannot grab yet.",
+		"slide block": "A recent slide still blocks grabbing.",
+	}

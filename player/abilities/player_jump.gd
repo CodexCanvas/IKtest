@@ -81,3 +81,11 @@ func debug_info() -> Dictionary:
 		"buffered": _buffer_left > 0.0,
 		"air jumps": _air_jumps_left,
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"coyote": "Can still jump just after leaving a ledge.",
+		"buffered": "An early jump press is remembered.",
+		"air jumps": "Air jumps still available.",
+	}

@@ -50,3 +50,8 @@ func post_move(_delta: float) -> void:
 ## variables and new abilities show up there without editing it.
 func debug_info() -> Dictionary:
 	return {}
+
+
+## Tooltip for each debug_info() label, as {"label": "description"}.
+func debug_hints() -> Dictionary:
+	return {}

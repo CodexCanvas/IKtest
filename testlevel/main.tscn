@@ -3572,7 +3572,7 @@ mesh = SubResource("CylinderMesh_ephds")
 [node name="Bricks" type="Node3D" parent="Rooms" unique_id=1107675050]
 
 [node name="Brick" type="StaticBody3D" parent="Rooms/Bricks" unique_id=1176682768]
-transform = Transform3D(0.76604456, -0.6427875, 0, 0.4924039, 0.586824, 0.6427875, -0.41317594, -0.4924038, 0.7660443, -13.538069, 1.95091, -0.606987)
+transform = Transform3D(0.76604456, -0.6427875, 0, 0.64278764, 0.7660444, 0, 0, 0, 0.9999999, -13.538069, 1.95091, -0.606987)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/Bricks/Brick" unique_id=1742891607]
@@ -3580,6 +3580,28 @@ shape = SubResource("BoxShape3D_toisw")
 debug_fill = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Bricks/Brick/CollisionShape3D" unique_id=1462484526]
+mesh = SubResource("BoxMesh_p55lc")
+
+[node name="Brick2" type="StaticBody3D" parent="Rooms/Bricks" unique_id=1757588756]
+transform = Transform3D(1.0000001, 0, 0, 0, 0.7660443, 0.6427875, 0, -0.6427875, 0.7660443, -13.538069, 2.95091, -0.606987)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/Bricks/Brick2" unique_id=789716937]
+shape = SubResource("BoxShape3D_toisw")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Bricks/Brick2/CollisionShape3D" unique_id=1106333974]
+mesh = SubResource("BoxMesh_p55lc")
+
+[node name="Brick3" type="StaticBody3D" parent="Rooms/Bricks" unique_id=1580164829]
+transform = Transform3D(1.0000001, 0, 0, 0, 0.7660443, 0.6427875, 0, -0.6427875, 0.7660443, -13.538069, 3.95091, -1.606987)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/Bricks/Brick3" unique_id=1542906617]
+shape = SubResource("BoxShape3D_toisw")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Bricks/Brick3/CollisionShape3D" unique_id=487058575]
 mesh = SubResource("BoxMesh_p55lc")
 
 [node name="Ramp" type="Node3D" parent="Rooms" unique_id=1571614893]

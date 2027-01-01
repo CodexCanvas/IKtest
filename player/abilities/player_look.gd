@@ -265,3 +265,11 @@ func debug_info() -> Dictionary:
 		"levelling": _levelling,
 		"anchor yaw": "%.0f" % rad_to_deg(anchor_yaw),
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"anchored": "The view is limited around the body, as when hanging.",
+		"levelling": "The view is rolling back upright.",
+		"anchor yaw": "View angle from the body while anchored, in degrees.",
+	}

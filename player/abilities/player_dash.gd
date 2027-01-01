@@ -128,3 +128,11 @@ func debug_info() -> Dictionary:
 		"armed": _armed,
 		"cooling": _cooldowns.values().filter(func(t): return t > 0.0).size(),
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"dashing": "A dash is in progress.",
+		"armed": "Shift is held and has not been used yet.",
+		"cooling": "Directions still on cooldown.",
+	}

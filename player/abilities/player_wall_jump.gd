@@ -99,3 +99,10 @@ func debug_info() -> Dictionary:
 		"locked": _lock_left > 0.0,
 		"wall blocked": _blocked_wall != Vector3.ZERO,
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"locked": "Steering is weakened right after a wall jump.",
+		"wall blocked": "Input toward the last kicked wall is ignored.",
+	}

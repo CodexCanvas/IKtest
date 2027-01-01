@@ -84,3 +84,9 @@ func debug_info() -> Dictionary:
 	return {
 		"turning": is_turning(),
 	}
+
+
+func debug_hints() -> Dictionary:
+	return {
+		"turning": "The 180 turn is playing.",
+	}
