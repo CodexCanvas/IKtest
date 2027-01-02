@@ -40,6 +40,14 @@ func physics_update(delta: float) -> void:
 		_buffer_left = jump_buffer_time
 	else:
 		_buffer_left -= delta
+
+	# While locked in a crouch, a press only stands you up. The buffer is
+	# emptied so that neither this nor an earlier press turns into a jump.
+	if player.crouch.forced:
+		if pressed:
+			player.crouch.unlock("jump")
+		_buffer_left = 0.0
+		return
 	if _buffer_left <= 0.0:
 		return
 

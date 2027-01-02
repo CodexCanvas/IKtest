@@ -21,7 +21,8 @@ func follow(speed: float) -> void:
 
 
 func post_move(delta: float) -> void:
-	var keys := player.input_vector()
+	# Not the raw input: after a roll, held keys mean "forward".
+	var keys := player.movement.move_keys()
 	walking_backwards = keys.y > 0.1   # straight or diagonally backwards
 
 	# All angles are relative to the Player root.

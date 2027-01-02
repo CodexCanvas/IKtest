@@ -10,12 +10,24 @@ extends PlayerAbility
 # The boost always leaves you rising at least this fast (metres per second),
 # so it still helps at the very top of a jump. 3.0 gives about 23 cm.
 @export var crouch_boost_min: float = 3.0
+## Landing at least this fast is "hard", in m/s. Example: 10 is just above a
+## normal jump, so only real drops count.
+@export var hard_fall_speed: float = 10.0
+## Landing tilted more than this many degrees forces a crouch.
+## Example: 45 punishes bad flips, 180 turns the feature off.
+@export_range(0.0, 180.0, 1.0) var awkward_angle: float = 45.0
 
 ## True whenever the capsule is shorter than standing
 ## (crouched, half-raised, sliding or tucked).
 var crouching: bool = false
 ## True only on the tick we touched down (the slide uses this).
 var just_landed: bool = false
+## True after a bad landing, until crouch is pressed and released, or jump.
+var forced: bool = false
+var _forced_pressed: bool = false   # the "press" half has happened
+## True if the latest touchdown was bad enough for the camera effects to play
+## at full strength. Set again on every landing.
+var full_impact: bool = false
 
 var _height: float = 0.0        # current capsule height
 var _tucked: bool = false       # mid-air crouch: capsule shrunk around its middle
@@ -42,6 +54,16 @@ func physics_update(delta: float) -> void:
 	var on_floor := player.is_on_floor()
 	var upright := player.is_upright()
 	just_landed = on_floor and not _was_on_floor
+
+	# A forced crouch ends on the release of a NEW press. Keys already held
+	# when landing don't count. Until then it behaves as if crouch were held.
+	if forced:
+		if pressed:
+			_forced_pressed = true
+		if _forced_pressed and Input.is_action_just_released("crouch"):
+			unlock("crouch released")
+		else:
+			held = true
 
 	if on_floor:
 		_bump_used = false        # landing gives the bump back
@@ -77,6 +99,49 @@ func physics_update(delta: float) -> void:
 			_rise()
 
 	_move_view(delta)
+
+
+## Ends the forced crouch. You stand up if there is room and crouch isn't held.
+func unlock(reason: String) -> void:
+	if not forced:
+		return
+	forced = false
+	print("Crouch lock released (%s)." % reason)
+
+
+## Locks the crouch after an awkward landing, a hard one while crouched, or any
+## damaging fall.
+## Runs after the Roll node, so a timed roll wins.
+func landed(fall_speed: float) -> void:
+	full_impact = false
+	# Catching a ledge counts as a touchdown, but isn't a fall.
+	if player.roll.is_rolling() or player.ledge_hang.is_hanging():
+		return
+	var tilt := rad_to_deg(player.global_basis.y.angle_to(Vector3.UP))
+	var awkward := tilt > awkward_angle
+	# "crouching" also covers a mid-air tuck and a slide.
+	var crouched_hard := crouching and fall_speed >= hard_fall_speed
+	# Same limit as fall damage (on the Roll node), so the two always agree.
+	var damaging := fall_speed > player.roll.safe_fall_speed
+	if not awkward and not crouched_hard and not damaging:
+		return
+	var reason := "damaging fall"
+	if awkward:
+		reason = "awkward angle"
+	elif crouched_hard:
+		reason = "crouched fall"
+	print("Crouch lock: %s (%.1f m/s, tilted %.0f degrees)."
+			% [reason, fall_speed, tilt])
+	# A damaging fall taken upright locks you too, but its camera effects stay
+	# scaled with the fall speed.
+	full_impact = awkward or crouched_hard
+	forced = true
+	_forced_pressed = false
+	player.movement.running = false   # a stumble ends the run (and any slide)
+	player.dash.end()
+	# A tucked capsule is planted later by physics_update, once upright.
+	if not _tucked:
+		force_crouch()
 
 
 ## How far up you are: 0 = fully crouched, 1 = standing.
@@ -176,6 +241,7 @@ func debug_info() -> Dictionary:
 	return {
 		"crouching": crouching,
 		"tucked": _tucked,
+		"forced": forced,
 		"height": "%.2f" % _height,
 	}
 
@@ -184,5 +250,6 @@ func debug_hints() -> Dictionary:
 	return {
 		"crouching": "Crouched or half raised.",
 		"tucked": "Crouched in mid-air.",
+		"forced": "Stumbled: press and release crouch to get up.",
 		"height": "Current capsule height, in metres.",
 	}

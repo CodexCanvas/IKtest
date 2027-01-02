@@ -738,6 +738,11 @@ mesh = SubResource("ArrayMesh_0err6")
 skin = SubResource("Skin_b61ej")
 skeleton = NodePath("..")
 
+[node name="Cylinder2" type="MeshInstance3D" parent="IK_tests/IK_arm/Armature/Skeleton3D" unique_id=1386373270]
+mesh = SubResource("ArrayMesh_0err6")
+skin = SubResource("Skin_b61ej")
+skeleton = NodePath("..")
+
 [node name="FABRIK3D" type="FABRIK3D" parent="IK_tests/IK_arm/Armature/Skeleton3D" unique_id=832538741]
 setting_count = 1
 settings/0/target_node = NodePath("../../Marker3D")

@@ -14,6 +14,14 @@ var _time: float = 0.0
 func setup(owner_player: Player) -> void:
 	super(owner_player)
 	player.fall_damage_taken.connect(_on_damage)
+	player.landed.connect(_on_landed)
+
+
+# A bad landing shakes at full strength, damage or not. This signal arrives
+# after the damage one, so full strength wins.
+func _on_landed(_fall_speed: float) -> void:
+	if enabled and player.crouch.full_impact:
+		_strength = 1.0
 
 
 func _on_damage(amount: float) -> void:

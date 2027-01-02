@@ -4,10 +4,15 @@ extends PlayerAbility
 
 @export var safe_fall_speed: float = 18.0     # landing faster than this hurts
 @export var damage_per_speed: float = 5.0     # damage per m/s above the safe speed
-@export var roll_min_speed: float = 14.0      # a timed crouch rolls above this
+## A timed crouch rolls when landing at least this fast, in m/s.
+## Example: 0 rolls from any height, 14 only after big drops.
+@export var roll_min_speed: float = 0.0
 @export var roll_window: float = 0.25         # press crouch this long before landing
 @export var roll_retry_time: float = 0.5      # presses closer than this don't count
-@export var roll_duration: float = 0.45       # seconds the roll takes
+@export var roll_duration: float = 0.45       # seconds the somersault takes
+## Seconds spent turning to face your movement before the somersault.
+## Example: 0.1 is a quick snap, 0 turns instantly.
+@export_range(0.0, 0.5, 0.01) var turn_time: float = 0.1
 @export var roll_spins_view: bool = true      # false = roll without turning the camera
 
 ## Heading of the body during the roll (mouse look can change it).
@@ -17,6 +22,8 @@ var _armed_left: float = 0.0           # time left for a press to count as a rol
 var _since_crouch_press: float = 10.0
 var _roll_left: float = 0.0            # above 0 = rolling
 var _direction: Vector3 = Vector3.ZERO
+var _turn_angle: float = 0.0     # total turn toward the roll direction, radians
+var _turn_elapsed: float = 0.0   # time already spent turning
 
 
 func _init() -> void:
@@ -48,11 +55,16 @@ func landed(fall_speed: float) -> void:
 
 
 func _start() -> void:
-	# Roll where the keys point, or straight ahead if none are held.
+	# Roll where you are actually MOVING, whatever keys are held. With hardly
+	# any sideways movement, roll where you are looking.
 	var heading := player.heading()
-	var wanted := player.input_direction()
-	_direction = wanted.normalized() if wanted != Vector3.ZERO else -heading.z
+	var moving := Vector3(player.velocity.x, 0.0, player.velocity.z)
+	_direction = moving.normalized() if moving.length() > 0.5 else -heading.z
 	yaw = atan2(heading.z.x, heading.z.z)
+	# How far to turn so that "forward" points along the roll. A body's +z is
+	# its back, hence the minus signs.
+	_turn_angle = angle_difference(yaw, atan2(-_direction.x, -_direction.z))
+	_turn_elapsed = 0.0
 
 	# Keep looking where you were, but start from an upright body.
 	var pitch := player.look.view_pitch()
@@ -64,7 +76,7 @@ func _start() -> void:
 	player.crouch.force_crouch()
 	player.dash.end()
 	player.slide.stop()
-	_roll_left = roll_duration
+	_roll_left = turn_time + roll_duration
 	print("Roll! No fall damage.")
 
 
@@ -77,7 +89,19 @@ func drive(delta: float) -> bool:
 	player.velocity.z = _direction.z * player.movement.run_speed
 
 	_roll_left = maxf(_roll_left - delta, 0.0)
-	var progress := 1.0 - _roll_left / roll_duration
+
+	# Phase 1: turn. Only this tick's share is ADDED to yaw, so mouse movement
+	# made during the turn isn't overwritten.
+	if _turn_elapsed < turn_time or _turn_angle != 0.0:
+		var before := _turn_share(_turn_elapsed)
+		_turn_elapsed += delta
+		var after := _turn_share(_turn_elapsed)
+		yaw += _turn_angle * (after - before)
+		if after >= 1.0:
+			_turn_angle = 0.0
+
+	# Phase 2: somersault. Stays at 0 while still turning.
+	var progress := clampf(1.0 - _roll_left / roll_duration, 0.0, 1.0)
 
 	# One full forward turn, ending exactly upright.
 	var body := Basis(Vector3.UP, yaw)
@@ -89,6 +113,13 @@ func drive(delta: float) -> bool:
 		# Carry on running if a direction is still held.
 		player.movement.running = player.input_direction() != Vector3.ZERO
 	return true
+
+
+# How much of the turn is done (0 to 1) after "elapsed" seconds, eased.
+func _turn_share(elapsed: float) -> float:
+	if turn_time <= 0.0:
+		return 1.0 if elapsed > 0.0 else 0.0
+	return smoothstep(0.0, 1.0, elapsed / turn_time)
 
 
 ## Debug overlay data. "armed" = a crouch press is still waiting for the touchdown.

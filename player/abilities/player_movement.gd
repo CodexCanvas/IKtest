@@ -28,6 +28,10 @@ extends PlayerAbility
 ## kills a 10 m/s skid in 0.05 s; 60 would feel like a normal stop.
 @export var crouch_brake: float = 200.0
 
+## How fast momentum wears off after a hard landing, in m/s per second.
+## Example: 12 carries a 10 m/s landing about 4 m, 60 stops almost at once.
+@export var landing_brake: float = 12.0
+
 @export_group("Air")
 ## Steering strength in mid-air, in m/s per second. Example: 30 allows gentle
 ## corrections; 80 steers like on the ground.
@@ -53,8 +57,10 @@ var _no_input_time: float = 0.0
 # "running" switches off (after the grace time) before the skid is over.
 var _coasting: bool = false
 # Movement actions that are currently ignored for steering.
-# An action leaves this list when its key is released, or on landing.
+# An action leaves this list when its key is released, or on a new landing.
 var _blocked_actions: Array[StringName] = []
+# True after a hard landing, while leftover momentum wears off by itself.
+var _stumbling: bool = false
 
 # Releases blocked keys, then ends the run if no direction has been held.
 func physics_update(delta: float) -> void:
@@ -74,7 +80,7 @@ func physics_update(delta: float) -> void:
 
 ## Ignores every movement key held right now, for steering only.
 ## Each one works again as soon as it is released and pressed again.
-## Any ability can call this (the flip jump does).
+## The flip jump and hard landings use this.
 func block_held_keys() -> void:
 	for action: StringName in [&"move_left", &"move_right",
 			&"move_forward", &"move_backward"]:
@@ -82,11 +88,32 @@ func block_held_keys() -> void:
 			_blocked_actions.append(action)
 
 
+## On every touchdown: old blocks are forgotten, and a hard landing drops the
+## current input. Runs after the Roll and Crouch nodes, so their results count.
+func landed(fall_speed: float) -> void:
+	_blocked_actions.clear()
+	# Rolling keeps control, and catching a ledge isn't a fall.
+	if player.roll.is_rolling() or player.ledge_hang.is_hanging():
+		return
+	if fall_speed < player.crouch.hard_fall_speed and not player.crouch.full_impact:
+		return
+	# Held keys do nothing until released and pressed again. Velocity is left
+	# alone, so the momentum carries on.
+	block_held_keys()
+	_stumbling = true
+	print("Hard landing at %.1f m/s: held direction input dropped." % fall_speed)
+
+
+## The movement keys as steering sees them, with blocked keys removed.
+## Use this for anything that shows the direction.
+func move_keys() -> Vector2:
+	return _steering_vector()
+
+
 # Forgets blocked keys that were released. Landing forgets all of them.
 func _update_blocked_actions() -> void:
-	if player.is_on_floor():
-		_blocked_actions.clear()
-		return
+	# Landing clears the list in landed(), not here, because a hard landing
+	# blocks keys while already on the floor.
 	# filter() keeps only the actions that are still held down.
 	_blocked_actions = _blocked_actions.filter(
 			func(action: StringName) -> bool: return Input.is_action_pressed(action))
@@ -125,6 +152,10 @@ func drive(delta: float) -> bool:
 	var top := top_speed(wish)
 	var on_floor := player.is_on_floor()
 
+	# The stumble is over once you steer again, stop or leave the floor.
+	if not on_floor or wish != Vector3.ZERO or flat.is_zero_approx():
+		_stumbling = false
+
 	# A skid starts when the keys are released during a run, and lasts until
 	# you steer again, stop, leave the floor or crouch.
 	if not on_floor or wish != Vector3.ZERO or player.crouch.crouching \
@@ -135,7 +166,7 @@ func drive(delta: float) -> bool:
 
 	# On the ground, wear down any speed above the top speed. Not during a skid,
 	# which does its own braking (top is already walking speed by then).
-	if on_floor and flat.length() > top and not _coasting:
+	if on_floor and flat.length() > top and not _coasting and not _stumbling:
 		flat = flat.limit_length(move_toward(flat.length(), top, overspeed_friction * delta))
 
 	var limit := maxf(flat.length(), top)
@@ -144,7 +175,9 @@ func drive(delta: float) -> bool:
 		flat = flat.move_toward(wish * limit, accel * factor * delta)
 	elif on_floor:
 		var brake := friction
-		if player.crouch.crouching:
+		if _stumbling:
+			brake = landing_brake   # gentle, even when crouched
+		elif player.crouch.crouching:
 			brake = crouch_brake
 		elif _coasting:
 			# From v² = 2·a·d: this braking covers run_stop_distance from run speed.

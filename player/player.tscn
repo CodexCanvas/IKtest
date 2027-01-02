@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://dqftmnjwi1hah" path="res://player/camera effects/wall_jump_tilt_effect.gd" id="21_r7pn3"]
 [ext_resource type="Script" uid="uid://criqt42aniwit" path="res://player/camera effects/landing_shake_effect.gd" id="22_b8hi5"]
 [ext_resource type="Script" uid="uid://cncalcetc8eua" path="res://player/camera effects/breathing_effect.gd" id="27_r7pn3"]
+[ext_resource type="Script" uid="uid://bhodgvil7uent" path="res://player/camera effects/landing_tilt_effect.gd" id="28_b8hi5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
 
@@ -518,6 +519,9 @@ script = ExtResource("27_r7pn3")
 height = 0.015
 nod_degrees = 2.0
 breaths_per_minute = 20.0
+
+[node name="LandingTilt" type="Node" parent="CameraRig" unique_id=59388389]
+script = ExtResource("28_b8hi5")
 
 [node name="PauseController" type="Node" parent="." unique_id=1843017478]
 script = ExtResource("15_7pqkx")
