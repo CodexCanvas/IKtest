@@ -3,27 +3,55 @@ extends PlayerAbility
 ## Ordinary walking, running and air steering (the fallback driver).
 
 @export_group("Ground")
-@export var move_speed: float = 5.0            # walking top speed
-@export var run_speed: float = 10.0            # running top speed (after a dash)
-@export var run_stop_grace: float = 0.15       # no input this long ends the run
+## Walking top speed in m/s. Example: 5 is a brisk jog, 7 feels arcade fast.
+@export var move_speed: float = 5.0
+## Running top speed in m/s, reached after a dash. Example: 10 is twice walking.
+@export var run_speed: float = 10.0
+## Seconds without direction keys before the run ends. Example: 0.15 lets you
+## swap from W to S without dropping back to walking.
+@export var run_stop_grace: float = 0.15
+## How fast you reach top speed, in m/s per second. Example: 80 reaches a
+## 10 m/s run in 0.125 s; 20 would take half a second and feel heavy.
 @export var ground_accel: float = 80.0
-@export var friction: float = 60.0             # braking with no keys held
-@export var overspeed_friction: float = 20.0   # how fast extra speed wears off
+## Braking when walking with no keys held, in m/s per second. Example: 60 stops
+## a 5 m/s walk almost instantly.
+@export var friction: float = 60.0
+## How fast speed above the top speed wears off. Example: 20 takes a 15 m/s
+## burst down to a 10 m/s run in a quarter of a second.
+@export var overspeed_friction: float = 20.0
+
+@export_group("Inertia")
+## Metres you slide after letting go at full run speed. Walking never slides.
+## Example: 1.5 is a short skid, 0 turns it off, 3 feels icy.
+@export_range(0.0, 5.0, 0.05, "or_greater") var run_stop_distance: float = 1.5
+## Braking while crouched with no keys held, in m/s per second. Example: 200
+## kills a 10 m/s skid in 0.05 s; 60 would feel like a normal stop.
+@export var crouch_brake: float = 200.0
 
 @export_group("Air")
+## Steering strength in mid-air, in m/s per second. Example: 30 allows gentle
+## corrections; 80 steers like on the ground.
 @export var air_accel: float = 30.0
-@export var gravity_scale: float = 2.0         # multiplies project gravity
+## Multiplies the project gravity. Example: 2 falls twice as fast, less floaty.
+@export var gravity_scale: float = 2.0
 
 @export_group("Direction speed")
+## Speed factor sideways. Example: 1.15 makes strafing 15% faster than forward.
 @export var strafe_multiplier: float = 1.15
-@export var diagonal_multiplier: float = 1.3         # forward + sideways
+## Speed factor forward + sideways. Example: 1.3 rewards diagonal movement.
+@export var diagonal_multiplier: float = 1.3
+## Speed factor backward + sideways. Example: 0.75 is three quarters speed.
 @export var back_diagonal_multiplier: float = 0.75
+## Speed factor straight back. Example: 0.5 is half speed.
 @export var backward_multiplier: float = 0.5
 
 ## True from a dash until the direction keys are released.
 var running: bool = false
 
 var _no_input_time: float = 0.0
+# True while skidding to a stop after a run. It has to be remembered, because
+# "running" switches off (after the grace time) before the skid is over.
+var _coasting: bool = false
 # Movement actions that are currently ignored for steering.
 # An action leaves this list when its key is released, or on landing.
 var _blocked_actions: Array[StringName] = []
@@ -87,7 +115,7 @@ func drive(delta: float) -> bool:
 	if player.dash.is_dashing():
 		return true
 
-		# Drop blocked keys first, then turn what is left into a world direction.
+	# Drop blocked keys first, then turn what is left into a world direction.
 	var keys := _steering_vector()
 	var wanted := player.heading() * Vector3(keys.x, 0.0, keys.y)
 	# The wall jump may still strip input that pushes into the kicked wall.
@@ -97,8 +125,17 @@ func drive(delta: float) -> bool:
 	var top := top_speed(wish)
 	var on_floor := player.is_on_floor()
 
-	# On the ground, wear down any speed above the top speed.
-	if on_floor and flat.length() > top:
+	# A skid starts when the keys are released during a run, and lasts until
+	# you steer again, stop, leave the floor or crouch.
+	if not on_floor or wish != Vector3.ZERO or player.crouch.crouching \
+			or flat.is_zero_approx():
+		_coasting = false
+	elif running and run_stop_distance > 0.0:
+		_coasting = true
+
+	# On the ground, wear down any speed above the top speed. Not during a skid,
+	# which does its own braking (top is already walking speed by then).
+	if on_floor and flat.length() > top and not _coasting:
 		flat = flat.limit_length(move_toward(flat.length(), top, overspeed_friction * delta))
 
 	var limit := maxf(flat.length(), top)
@@ -106,7 +143,13 @@ func drive(delta: float) -> bool:
 		var accel := ground_accel if on_floor else air_accel
 		flat = flat.move_toward(wish * limit, accel * factor * delta)
 	elif on_floor:
-		flat = flat.move_toward(Vector3.ZERO, friction * delta)   # brake
+		var brake := friction
+		if player.crouch.crouching:
+			brake = crouch_brake
+		elif _coasting:
+			# From v² = 2·a·d: this braking covers run_stop_distance from run speed.
+			brake = run_speed * run_speed / (2.0 * run_stop_distance)
+		flat = flat.move_toward(Vector3.ZERO, brake * delta)
 
 	player.velocity.x = flat.x
 	player.velocity.z = flat.z
@@ -118,7 +161,7 @@ func top_speed(world_dir: Vector3) -> float:
 	var base := run_speed if running else move_speed
 	# Crouch-walking is slow. In the air you keep your usual speed.
 	if player.crouch.crouching and not player.slide.sliding and player.is_on_floor():
-				# Half-raised under a roof: blend from crouch speed up to walking speed.
+		# Half-raised under a roof: blend from crouch speed up to walking speed.
 		base = lerpf(player.crouch.crouch_speed, move_speed, player.crouch.raise_amount())
 	return base * direction_multiplier(world_dir)
 

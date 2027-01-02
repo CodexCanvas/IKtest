@@ -52,7 +52,7 @@ mouse_filter = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7058824)
 theme_override_constants/shadow_outline_size = 2
 theme_override_font_sizes/normal_font_size = 10
-text = "5 paragraphs of Lorem Ipsum
+text = "Lorem Ipsum
 Nesciunt saepe adipisci eveniet quis assumenda ducimus. Hic quo similique consectetur excepturi. Optio eos molestias consequatur.
 
 Ut ipsam molestiae repellendus. Dolorem sapiente dolorum minus qui sequi fugit. Quia similique tempora fugit. Dicta inventore et quidem. Facilis temporibus ad sequi fuga voluptatibus.

@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://bey6symhbncaa" path="res://player/camera effects/slide_effect.gd" id="20_rptt4"]
 [ext_resource type="Script" uid="uid://dqftmnjwi1hah" path="res://player/camera effects/wall_jump_tilt_effect.gd" id="21_r7pn3"]
 [ext_resource type="Script" uid="uid://criqt42aniwit" path="res://player/camera effects/landing_shake_effect.gd" id="22_b8hi5"]
+[ext_resource type="Script" uid="uid://cncalcetc8eua" path="res://player/camera effects/breathing_effect.gd" id="27_r7pn3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
 
@@ -452,6 +453,7 @@ coyote_time = 0.2
 
 [node name="Movement" type="Node" parent="Abilities" unique_id=619126409]
 script = ExtResource("11_bjvpn")
+run_stop_distance = 4.0
 
 [node name="Dash" type="Node" parent="Abilities" unique_id=1020718063]
 script = ExtResource("12_s7qer")
@@ -511,12 +513,17 @@ angle = 8.0
 script = ExtResource("22_b8hi5")
 full_damage = 10.0
 
+[node name="Breathing" type="Node" parent="CameraRig" unique_id=582352935]
+script = ExtResource("27_r7pn3")
+height = 0.015
+nod_degrees = 2.0
+breaths_per_minute = 20.0
+
 [node name="PauseController" type="Node" parent="." unique_id=1843017478]
 script = ExtResource("15_7pqkx")
 
 [node name="DebugOverlay" parent="." unique_id=572344928 node_paths=PackedStringArray("debug_camera") instance=ExtResource("2_rkbax")]
 debug_camera = NodePath("../DebugCam")
-max_font_size = 18
 
 [node name="DebugCam" type="Camera3D" parent="." unique_id=941165671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 2)
